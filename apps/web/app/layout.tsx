@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import OsintMascot from "@/components/mascot/Mascot";
@@ -8,6 +7,7 @@ import { LocaleProvider } from "@/lib/locale-context";
 import { ThemeProvider, THEME_INIT_SCRIPT } from "@/lib/theme-context";
 
 import JsonLd from "@/components/JsonLd";
+import PostSomaAnalytics from "@/components/analytics/PostSomaAnalytics";
 
 import {
   SITE_URL,
@@ -95,12 +95,32 @@ const globalJsonLd = [
     "url": SITE_URL,
     "logo": `${SITE_URL}/icon-512x512.png`,
     "sameAs": [
-      "https://github.com/zubair-trabzada/geo-seo-claude"
+      "https://github.com/James5-cell/OSINT-Hub-2050",
+      "https://postsoma-2050.website"
     ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${SITE_URL}/#app`,
+    "name": SITE_NAME,
+    "url": SITE_URL,
+    "description": DEFAULT_DESCRIPTION,
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": ["en", "zh-TW"],
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@id": `${SITE_URL}/#organization`
+    },
+    "screenshot": DEFAULT_OG_IMAGE_URL
   }
 ];
-
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || "G-EGTETEHBWV";
 
 export default function RootLayout({
   children,
@@ -124,20 +144,10 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs Full Reference" />
+        <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', '${GA_MEASUREMENT_ID}');
-          `}
-        </Script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -157,6 +167,7 @@ export default function RootLayout({
             <div id="main-content" tabIndex={-1} className="flex flex-col flex-1">{children}</div>
             <SiteFooter />
             <OsintMascot />
+            <PostSomaAnalytics />
           </LocaleProvider>
         </ThemeProvider>
       </body>

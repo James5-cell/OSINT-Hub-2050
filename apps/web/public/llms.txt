@@ -1,19 +1,27 @@
-# OSINT Hub — Public Information Resource Navigator
+# OSINT Hub
 
-Find external public-information sources by input, purpose and coverage.
-The local search engine recommends resources; it does not return investigative
-findings or automatically query the recommended websites.
+> Public Information Resource Navigator (PostSoma Signal Layer). Find external public-information sources by input, purpose, and regional coverage in English and Traditional Chinese.
 
-Languages: English and Traditional Chinese. Chinese search aliases are supported.
+The local search engine recommends public sources and verification methods; it does not return investigative findings or automatically query external websites.
 
-- [Find resources](https://www.205044.xyz/search)
-- [Resource directory](https://www.205044.xyz/directory)
-- [Verification basics](https://www.205044.xyz/learn)
-- [Practical tasks](https://www.205044.xyz/tasks)
-- [Detailed workflows](https://www.205044.xyz/workflows)
-- [Current resource reference](https://www.205044.xyz/llms-full.txt)
-- [About](https://www.205044.xyz/about)
+## Core Pages
 
-Data is maintained locally and validated during builds. Region labels describe
-annotated coverage or editorial focus, not guaranteed completeness. Check
-source access conditions, dates and independent evidence before concluding.
+- [Home](https://www.205044.xyz/): Guided starting points for public-source research.
+- [Find resources](https://www.205044.xyz/search): Search resources by subject, input type, and research goal.
+- [Resource directory](https://www.205044.xyz/directory): Browse all curated public-source tools with pricing, difficulty, and coverage labels.
+- [Verification basics](https://www.205044.xyz/learn): Learn source selection, clue comparison, and evidence logging.
+- [Practical tasks](https://www.205044.xyz/tasks): Step-by-step verification exercises for everyday public-information questions.
+- [Detailed workflows](https://www.205044.xyz/workflows): Structured multi-step OSINT investigation playbooks.
+- [About](https://www.205044.xyz/about): Project scope, data governance, and ethical guidelines.
+
+## Machine-Readable & Ecosystem Links
+
+- [Current resource reference](https://www.205044.xyz/llms-full.txt): Complete indexed resource dataset generated at build time.
+- [Sitemap](https://www.205044.xyz/sitemap.xml): Canonical URL index for all routes and workflows.
+- [PostSoma Ecosystem](https://postsoma-2050.website/): Parent ecosystem hub.
+
+## Notes
+
+- Languages: English (`en`) and Traditional Chinese (`zh-TW`) with Chinese search alias support.
+- Data is maintained locally and validated during builds.
+- Region labels describe annotated coverage or editorial focus; always verify source access conditions, timestamps, and independent corroboration.

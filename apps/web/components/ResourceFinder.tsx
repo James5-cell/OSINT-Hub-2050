@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   ExternalLink,
   BookOpen,
@@ -15,6 +15,7 @@ import ResourceSearchBox from "./ResourceSearchBox";
 import KeywordChips from "./KeywordChips";
 import ToolDetailPanel from "./ToolDetailPanel";
 import QueryWorkbench from "./QueryWorkbench";
+import SearchParamsSync from "./SearchParamsSync";
 
 export default function ResourceFinder({
   directory = false,
@@ -23,8 +24,15 @@ export default function ResourceFinder({
 }) {
   const { locale, dict } = useLocale();
   const zh = locale === "zh-TW";
-  const params = useSearchParams();
   const router = useRouter();
+  const [paramsString, setParamsString] = useState("");
+  const handleSync = useCallback((next: string) => {
+    setParamsString(next);
+  }, []);
+  const params = useMemo(
+    () => new URLSearchParams(paramsString),
+    [paramsString],
+  );
   const query = params.get("q") ?? "";
   const region = params.get("region") ?? "all";
   const freeOnly = params.get("free") === "1";
@@ -34,7 +42,7 @@ export default function ResourceFinder({
   const filtersActive = freeOnly || beginnerOnly || region !== "all" || directOnly || knownCoverageOnly;
   const [limit, setLimit] = useState(directory ? 12 : 5);
   const [selected, setSelected] = useState<Resource | null>(null);
-  const stateKey = params.toString();
+  const stateKey = paramsString;
   useEffect(() => setLimit(directory ? 12 : 5), [stateKey, directory]);
   const response = findResources(query, {
     intent: params.get("intent") ?? undefined,
@@ -57,12 +65,14 @@ export default function ResourceFinder({
   const hasSearch = !!query.trim() || !!intent;
   const showResults = directory || hasSearch;
   function update(changes: Record<string, string | null>) {
-    const next = new URLSearchParams(params.toString());
+    const next = new URLSearchParams(paramsString);
     Object.entries(changes).forEach(([key, value]) =>
       value ? next.set(key, value) : next.delete(key),
     );
+    const nextQuery = next.toString();
+    setParamsString(nextQuery);
     router.push(
-      `${directory ? "/directory" : "/search"}${next.size ? `?${next}` : ""}`,
+      `${directory ? "/directory" : "/search"}${nextQuery ? `?${nextQuery}` : ""}`,
       { scroll: false },
     );
   }
@@ -76,6 +86,9 @@ export default function ResourceFinder({
   ];
   return (
     <main className="resource-finder mx-auto w-full max-w-5xl flex-1 px-5 py-10 sm:py-14">
+      <Suspense fallback={null}>
+        <SearchParamsSync onSync={handleSync} />
+      </Suspense>
       <header className="mb-7">
         <h1 className="text-3xl sm:text-4xl mb-3">
           {directory

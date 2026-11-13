@@ -1,23 +1,28 @@
 "use client";
-import { useState } from "react";
+import { Suspense, useCallback, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter,useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useLocale } from "@/lib/locale-context";
 import {resourceDatabase} from "@/lib/resource-search";
 import rawTasks from "@/data/search/tasks.json";
 import EvidenceNotebook from "./EvidenceNotebook";
 import QueryWorkbench from "./QueryWorkbench";
+import SearchParamsSync from "./SearchParamsSync";
 import type {LocalText} from "@/lib/resource-search/types";
 type Task={id:string;title:LocalText;intent:string;goal:string;primary:string[];fallback:string;inputs:LocalText;steps:{title:LocalText;text:LocalText}[];no_result:LocalText;exercise?:{title:LocalText;evidence:LocalText[];choices:LocalText[];correct:number;feedback:LocalText}};
 const tasks=rawTasks as Task[];
 export default function ResearchTasks(){
- const {locale}=useLocale();const zh=locale==="zh-TW";const params=useSearchParams();const router=useRouter();
+ const {locale}=useLocale();const zh=locale==="zh-TW";const router=useRouter();
+ const [paramsString,setParamsString]=useState("");
+ const handleSync=useCallback((next:string)=>setParamsString(next),[]);
+ const params=useMemo(()=>new URLSearchParams(paramsString),[paramsString]);
  const task=tasks.find(t=>t.id===params.get("task"))??tasks[0];
  const [checks,setChecks]=useState<Record<string,boolean>>({});const [answers,setAnswers]=useState<Record<string,number>>({});
  const exercise=task.exercise;const answer=answers[task.id];
  function source(id:string){const r=resourceDatabase.resources.find(r=>r.id===id);return r&&<li key={id}><a className="resource-text-link" href={r.url} target="_blank" rel="noopener noreferrer">{r.name} ↗</a><span className="resource-small"> · {r.guide?.regions.map(region=>({global:zh?"跨地區":"Global",uk:zh?"英國":"UK",us:zh?"美國":"US",cn:zh?"中國大陸":"Mainland China",tw:zh?"台灣":"Taiwan",hk:zh?"香港":"Hong Kong"}[region])).filter(Boolean).join(" / ")|| (zh?"請核對來源涵蓋範圍":"Check source coverage")}</span></li>;}
  const progress=task.steps.filter((_,i)=>checks[`${task.id}-${i}`]).length;
  return <main className="resource-learn mx-auto w-full max-w-4xl flex-1 px-5 py-10">
+  <Suspense fallback={null}><SearchParamsSync onSync={handleSync}/></Suspense>
   <h1 className="text-3xl sm:text-4xl">{zh?"跟著完成一次查證":"Work through a research task"}</h1><p className="resource-muted mt-4">{zh?"選一個日常問題，按步驟選來源、收集、比較和記錄。範例資料是虛構的；勾選步驟只表示你完成了操作，不代表結論已被系統核實。":"Choose a practical question, then collect, compare and record. Example evidence is fictional; checking a step records your progress, not system verification of your conclusion."}</p>
   <label className="resource-task-select mt-6">{zh?"你想解決什麼問題？":"What would you like to check?"}<select value={task.id} onChange={e=>router.push(`/tasks?task=${e.target.value}`,{scroll:false})}>{tasks.map(t=><option key={t.id} value={t.id}>{t.title[locale]}</option>)}</select></label>
   <section className="resource-example mt-6"><h2 className="text-2xl">{task.title[locale]}</h2><p className="resource-muted mt-3"><strong>{zh?"先準備：":"Have ready: "}</strong>{task.inputs[locale]}</p><div className="resource-form-grid mt-5"><div><h3 className="text-lg">{zh?"優先來源":"Start with"}</h3><ul className="space-y-3 mt-3">{task.primary.map(source)}</ul></div><div><h3 className="text-lg">{zh?"替代路徑":"Alternative path"}</h3><ul className="mt-3">{source(task.fallback)}</ul><p className="resource-small mt-3">{zh?"來源沒有涵蓋或查不到時，換查詢方式或找原始資料；替代來源不保證提供相同記錄。":"If coverage is missing, try another query or an original source. An alternative may not contain equivalent records."}</p></div></div><Link className="resource-secondary mt-5" href={`/search?intent=${task.intent}&goal=${task.goal}&q=${encodeURIComponent(task.title[locale])}`}>{zh?"查看適用工具與條件":"See tools and input requirements"}</Link></section>
