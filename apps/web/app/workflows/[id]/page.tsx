@@ -1,3 +1,4 @@
+import { getWorkflowToolUrls } from "@/lib/workflow-catalog";
 import { notFound } from "next/navigation";
 import { WORKFLOWS, getWorkflowById } from "@/lib/workflows";
 import WorkflowDetailClient from "@/components/WorkflowDetailClient";
@@ -40,6 +41,7 @@ export default async function WorkflowDetailPage({
   const wf = getWorkflowById(id);
   if (!wf) notFound();
 
+  const translated = getWorkflowById(id, "zh-TW") ?? wf;
   const pageUrl = `${SITE_URL}/workflows/${id}`;
 
   const howToSchema = {
@@ -94,7 +96,7 @@ export default async function WorkflowDetailPage({
   return (
     <>
       <JsonLd data={[howToSchema, breadcrumbSchema]} />
-      <WorkflowDetailClient workflow={wf} />
+      <WorkflowDetailClient workflows={{ en: wf, "zh-TW": translated }} toolUrls={getWorkflowToolUrls([wf, translated])} />
     </>
   );
 }

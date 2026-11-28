@@ -57,9 +57,10 @@ function FieldRow({ label, children }: { label: string; children: React.ReactNod
 interface ToolDetailPanelProps {
   tool: Tool | null;
   onClose: () => void;
+  children?: React.ReactNode;
 }
 
-export default function ToolDetailPanel({ tool, onClose }: ToolDetailPanelProps) {
+export default function ToolDetailPanel({ tool, onClose, children }: ToolDetailPanelProps) {
   const { locale, dict, settings } = useLocale();
   const showFullEthics = settings.showFullEthicalGuidance;
   const panel = useRef<HTMLDivElement>(null);
@@ -194,6 +195,8 @@ export default function ToolDetailPanel({ tool, onClose }: ToolDetailPanelProps)
               </div>
             )
           )}
+
+          {children}
 
           {/* Description */}
           <div>

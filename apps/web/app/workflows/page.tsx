@@ -1,3 +1,4 @@
+import { getWorkflowSummaries } from "@/lib/workflow-catalog";
 import type { Metadata } from "next";
 import WorkflowsPageContent from "@/components/WorkflowsPageContent";
 import { buildPageMetadata } from "@/lib/seo";
@@ -13,5 +14,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function WorkflowsPage() {
-  return <WorkflowsPageContent />;
+  return <WorkflowsPageContent summaries={{ en: getWorkflowSummaries("en"), "zh-TW": getWorkflowSummaries("zh-TW") }} />;
 }

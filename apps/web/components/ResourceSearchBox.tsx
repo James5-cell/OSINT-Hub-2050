@@ -6,10 +6,10 @@ import { useLocale } from "@/lib/locale-context";
 
 export default function ResourceSearchBox({
   query = "",
-  directory = false,
+  onSearch,
 }: {
   query?: string;
-  directory?: boolean;
+  onSearch?: (query: string) => void;
 }) {
   const { locale } = useLocale();
   const zh = locale === "zh-TW";
@@ -23,9 +23,8 @@ export default function ResourceSearchBox({
       onSubmit={(e) => {
         e.preventDefault();
         const q = draft.trim();
-        router.push(
-          `${directory ? "/directory" : "/search"}${q ? `?q=${encodeURIComponent(q)}` : ""}`,
-        );
+        if (onSearch) onSearch(q);
+        else router.push(q ? `/search?q=${encodeURIComponent(q)}` : "/search");
       }}
     >
       <label htmlFor="resource-query" className="sr-only">

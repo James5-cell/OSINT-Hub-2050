@@ -25,13 +25,16 @@ interface CategoryViewProps {
 }
 
 export default function CategoryView({ categoryId, onBack, onDetails }: CategoryViewProps) {
-  const { dict } = useLocale();
+  const { dict, locale } = useLocale();
   const category = getCategoryById(categoryId);
   const categoryName = dict.categories[categoryId]?.name ?? "Unknown";
   const categoryDetail = dict.categories[categoryId]?.detail ?? "";
 
   const [query, setQuery]     = useState("");
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
+
+  const [limit, setLimit] = useState(12);
+  useEffect(() => setLimit(12), [categoryId, query, filters]);
 
   const baseTools = useMemo(
     () => (category ? filterCategoryTools(allTools, category) : []),
@@ -141,7 +144,12 @@ export default function CategoryView({ categoryId, onBack, onDetails }: Category
         </p>
       </div>
 
-      <ToolGrid tools={filteredTools} onDetails={onDetails} />
+      <ToolGrid tools={filteredTools.slice(0, limit)} onDetails={onDetails} />
+      {filteredTools.length > limit && (
+        <button className="resource-secondary mt-6" onClick={() => setLimit(current => current + 12)}>
+          {locale === "zh-TW" ? "顯示更多工具" : "Show more tools"} ({filteredTools.length - limit})
+        </button>
+      )}
     </ViewShell>
   );
 }

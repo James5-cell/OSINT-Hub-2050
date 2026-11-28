@@ -409,3 +409,10 @@ code, kbd, pre, .mono {
 .settings-check input { width: 18px; height: 18px; margin-top: .2rem; flex: none; accent-color: var(--accent-dim); }
 .settings-close { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; color: var(--muted); border-radius: 6px; cursor: pointer; }
 .settings-close:hover { background: var(--surface); color: var(--text); }
+
+.workflow-contents { border-top: 1px solid var(--border); padding-block: .5rem; }
+.workflow-contents summary { cursor: pointer; padding-block: .8rem; font-weight: 600; }
+.workflow-contents nav { padding-bottom: .75rem; }
+.workflow-contents a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
+.workflow-step { scroll-margin-top: 7rem; }
+.resource-results > .resource-workbench { margin-bottom: 1rem; }

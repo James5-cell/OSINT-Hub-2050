@@ -1,6 +1,6 @@
 "use client";
 
-import { getWorkflows } from "@/lib/workflows";
+import { getWorkflowSummaries } from "@/lib/workflow-catalog";
 import { useLocale } from "@/lib/locale-context";
 import WorkflowList from "./WorkflowList";
 
@@ -10,7 +10,7 @@ interface WorkflowsSectionProps {
 
 export default function WorkflowsSection({ onToolSearch }: WorkflowsSectionProps) {
   const { locale, dict } = useLocale();
-  const workflows = getWorkflows(locale);
+  const workflows = getWorkflowSummaries(locale);
 
   return (
     <section

@@ -49,7 +49,7 @@ export default function SiteLogo({ variant = 'full', className = '' }: SiteLogoP
         style={{ fontFamily: 'var(--font-mono)' }}
       >
         <span className="text-current">OSINT</span>
-        <span className="text-zinc-500 dark:text-zinc-400"> Hub</span>
+        <span style={{ color: "var(--muted)" }}> Hub</span>
       </span>
     </div>
   );
