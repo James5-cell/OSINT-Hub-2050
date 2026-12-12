@@ -19,3 +19,6 @@ Actual GPU utilization remains unmeasured; these changes do not establish a nume
 - Search data generator + Next production build: passed; 23 static pages generated/exported.
 - Browser: all four dark WebP layers loaded; desktop 132×145px, HTML eye layers at 5.2s; mascot click accepted.
 - `git diff --check`: passed.
+
+Source artwork is under `apps/web/assets/mascot/`. The static export publishes
+the preoptimized WebP layers under `public/mascot/optimized/`.

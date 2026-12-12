@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { useDialogFocus } from "@/lib/use-dialog-focus";
 import { X } from "lucide-react";
 import { useLocale } from "@/lib/locale-context";
-import { useTheme } from "@/lib/theme-context";
+import { THEME_OPTIONS, useTheme } from "@/lib/theme-context";
 export default function SettingsPanel({
   open,
   onClose,
@@ -12,7 +12,7 @@ export default function SettingsPanel({
   onClose: () => void;
 }) {
   const { locale, setLocale, settings, updateSettings } = useLocale();
-  const { theme, setTheme } = useTheme();
+  const { preference, setTheme } = useTheme();
   const zh = locale === "zh-TW";
   const panel = useRef<HTMLDivElement>(null);
   useDialogFocus(open, panel, onClose);
@@ -52,14 +52,14 @@ export default function SettingsPanel({
         </div>
         <fieldset className="settings-section">
           <legend >{zh ? "外觀" : "Appearance"}</legend>
-          <div className="settings-options">
-            {(["dark", "light"] as const).map((t) => (
+          <div className="settings-options settings-appearance">
+            {THEME_OPTIONS.map((t) => (
               <button
                 key={t}
-                aria-pressed={theme === t}
+                aria-pressed={preference === t}
                 onClick={() => setTheme(t)}
               >
-                {t === "dark" ? (zh ? "深色" : "Dark") : zh ? "淺色" : "Light"}
+                {t === "system" ? (zh ? "跟隨系統" : "System") : t === "dark" ? (zh ? "深色" : "Dark") : (zh ? "淺色" : "Light")}
               </button>
             ))}
           </div>

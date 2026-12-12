@@ -1,5 +1,7 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- Preoptimized local WebP layers are sized by the mascot composition. */
+
 import { type CSSProperties, useRef, useState } from "react"
 import { mascotConfig } from "@/mascot.config"
 import { useLocale } from "@/lib/locale-context"

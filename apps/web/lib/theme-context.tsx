@@ -1,78 +1,53 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
+import { themeStorageKey } from "./theme-init";
 
 export type Theme = "dark" | "light";
-
-export const THEMES: readonly Theme[] = ["dark", "light"] as const;
-const DEFAULT_THEME: Theme = "dark";
-const LS_KEY = "osint-hub-theme";
+export type ThemePreference = Theme | "system";
+export const THEME_OPTIONS = ["system", "light", "dark"] as const;
 
 interface ThemeCtx {
-  theme:    Theme;
-  setTheme: (t: Theme) => void;
+  preference: ThemePreference;
+  setTheme: (value: ThemePreference) => void;
 }
 
-const Ctx = createContext<ThemeCtx>({
-  theme:    DEFAULT_THEME,
-  setTheme: () => {},
-});
+const Ctx = createContext<ThemeCtx>({ preference: "system", setTheme: () => {} });
 
-/* ── Apply class to <html> ─────────────────────────────────── */
-function applyTheme(t: Theme) {
-  const root = document.documentElement;
-  root.classList.remove("dark", "light");
-  root.classList.add(t);
+function applyTheme(preference: ThemePreference, darkMode: MediaQueryList) {
+  const chosen = preference === "system" ? (darkMode.matches ? "dark" : "light") : preference;
+  document.documentElement.classList.remove("dark", "light");
+  document.documentElement.classList.add(chosen);
 }
 
-/* ── Provider ────────────────────────────────────────────────── */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
+  const [preference, setPreference] = useState<ThemePreference | null>(null);
 
-  /* Hydrate from localStorage and apply class on mount.
-     The inline FOUC-prevention script in layout.tsx already set the
-     class server-side, so this just syncs React state with it. */
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(LS_KEY) as Theme | null;
-      const resolved: Theme =
-        saved === "dark" || saved === "light" ? saved : DEFAULT_THEME;
-      setThemeState(resolved);
-      applyTheme(resolved);
-    } catch {
-      applyTheme(DEFAULT_THEME);
-    }
+      const saved = localStorage.getItem(themeStorageKey);
+      setPreference(saved === "dark" || saved === "light" ? saved : "system");
+    } catch { setPreference("system"); }
   }, []);
 
-  function setTheme(t: Theme) {
-    setThemeState(t);
-    applyTheme(t);
-    try { localStorage.setItem(LS_KEY, t); } catch { /* ignore */ }
+  useEffect(() => {
+    if (!preference) return;
+    const darkMode = window.matchMedia("(prefers-color-scheme: dark)");
+    const sync = () => applyTheme(preference, darkMode);
+    sync();
+    darkMode.addEventListener("change", sync);
+    return () => darkMode.removeEventListener("change", sync);
+  }, [preference]);
+
+  function setTheme(next: ThemePreference) {
+    setPreference(next);
+    applyTheme(next, window.matchMedia("(prefers-color-scheme: dark)"));
+    try { localStorage.setItem(themeStorageKey, next); } catch { /* Preference still works for this page. */ }
   }
 
-  return <Ctx.Provider value={{ theme, setTheme }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ preference: preference ?? "system", setTheme }}>{children}</Ctx.Provider>;
 }
 
 export function useTheme(): ThemeCtx {
   return useContext(Ctx);
 }
-
-/* ── FOUC-prevention script string (injected by layout.tsx) ─── */
-/**
- * Inline script that runs synchronously before React hydrates.
- * Sets the correct theme class on <html> before any paint.
- * This eliminates the flash of dark → light when user prefers light.
- */
-export const THEME_INIT_SCRIPT = `(function(){
-  try{
-    var t=localStorage.getItem('${LS_KEY}');
-    if(t==='light'||t==='dark'){document.documentElement.classList.add(t);}
-    else{document.documentElement.classList.add('dark');}
-  }catch(e){document.documentElement.classList.add('dark');}
-})();`;

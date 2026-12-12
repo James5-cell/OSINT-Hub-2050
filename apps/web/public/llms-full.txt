@@ -10,6 +10,8 @@ Inputs: website, username, email, ip
 Coverage: Unknown
 Collected leads or relationship views; validate each underlying source.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Maltego
 URL: https://www.maltego.com/
@@ -17,6 +19,8 @@ Inputs: website, username, email, ip
 Coverage: Unknown
 Collected leads or relationship views; validate each underlying source.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Shodan
 URL: https://www.shodan.io/
@@ -24,6 +28,9 @@ Inputs: ip, website
 Coverage: global
 Indexed service observations that may be historical.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Use only against systems you are authorized to assess. Shodan indexes real production systems; unauthorized enumeration or access may violate computer fraud statutes.
 
 ### WhatsMyName
 URL: https://whatsmyname.app/
@@ -31,6 +38,8 @@ Inputs: username
 Coverage: global
 Candidate account pages or public account context, not verified identity.
 Matches can be false positives or different people.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### theHarvester
 URL: https://github.com/laramies/theHarvester
@@ -38,6 +47,8 @@ Inputs: website, company, email
 Coverage: global
 Published contact or infrastructure leads; check provenance.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### IntelligenceX
 URL: https://intelx.io/
@@ -45,6 +56,9 @@ Inputs: email, website, person, company
 Coverage: Unknown
 Indexed candidate records; coverage and paid access vary.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Contains large volumes of leaked personal data. Ensure your investigation mandate is lawful; distributing or acting on scraped personal data may violate privacy regulations.
 
 ### Censys
 URL: https://censys.io/
@@ -52,6 +66,8 @@ Inputs: ip, website
 Coverage: global
 Indexed service observations that may be historical.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### OSINT Framework
 URL: https://osintframework.com/
@@ -59,6 +75,8 @@ Inputs: question
 Coverage: Unknown
 A resource taxonomy to explore; individual links require checking.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Chiasmodon
 URL: https://github.com/chiasmod0n/chiasmodon
@@ -66,6 +84,8 @@ Inputs: website, username, email, ip
 Coverage: Unknown
 Collected leads or relationship views; validate each underlying source.
 Check original source requirements; candidate matches need corroboration.
+Review: Pending human review
+Source documentation: No check recorded
 
 ### Have I Been Pwned
 URL: https://haveibeenpwned.com/
@@ -73,6 +93,8 @@ Inputs: email
 Coverage: global
 Exposure or candidate account signals; these do not identify the current owner.
 Absence is not proof of safety; the index does not include every breach.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Recon-ng
 URL: https://github.com/lanmaster53/recon-ng
@@ -80,6 +102,8 @@ Inputs: website, username, email, ip
 Coverage: Unknown
 Collected leads or relationship views; validate each underlying source.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Google Dorks / GHDB
 URL: https://www.exploit-db.com/google-hacking-database
@@ -87,6 +111,9 @@ Inputs: query
 Coverage: Unknown
 A search-query collection; it is not a name lookup service.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Google Dorking can reveal unauthorized access paths. Use only with explicit authorization, or restrict queries to your own infrastructure.
 
 ### ExifTool
 URL: https://exiftool.org/
@@ -94,6 +121,8 @@ Inputs: image, document, video
 Coverage: global
 File metadata that may be missing or altered.
 Requires local software; metadata can be removed or manipulated.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Sherlock
 URL: https://github.com/sherlock-project/sherlock
@@ -101,6 +130,8 @@ Inputs: username
 Coverage: global
 Candidate account pages or public account context, not verified identity.
 Requires installation; username matches are not identity proof.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### COMB Lookup
 URL: https://www.proxynova.com/tools/comb/
@@ -108,6 +139,9 @@ Inputs: email
 Coverage: global
 Exposure or candidate account signals; these do not identify the current owner.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Contains real leaked passwords. Use only for lawful security assessment or to verify your own account exposure. Never attempt unauthorized login with found credentials.
 
 ### PimEyes
 URL: https://pimeyes.com/
@@ -115,6 +149,9 @@ Inputs: image
 Coverage: global
 Candidate matching images and source pages; compare dates and context.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Facial recognition involves sensitive biometric data. Comply with local privacy law (e.g., GDPR). Never use for unauthorized tracking or surveillance of private individuals.
 
 ### WiGLE
 URL: https://wigle.net/
@@ -122,6 +159,8 @@ Inputs: location
 Coverage: global
 Map, imagery or location clues; check capture date and multiple landmarks.
 Check original source requirements; candidate matches need corroboration.
+Review: Pending human review
+Source documentation: No check recorded
 
 ### Lampyre
 URL: https://lampyre.io/
@@ -129,6 +168,8 @@ Inputs: website, username, email, ip
 Coverage: Unknown
 Collected leads or relationship views; validate each underlying source.
 Check original source requirements; candidate matches need corroboration.
+Review: Pending human review
+Source documentation: No check recorded
 
 ### Tookie-OSINT
 URL: https://github.com/alfredredbird/tookie-osint
@@ -136,6 +177,8 @@ Inputs: username
 Coverage: global
 Candidate account pages or public account context, not verified identity.
 Check original source requirements; candidate matches need corroboration.
+Review: Pending human review
+Source documentation: No check recorded
 
 ### Maigret
 URL: https://github.com/soxoj/maigret
@@ -143,6 +186,8 @@ Inputs: username
 Coverage: global
 Candidate account pages or public account context, not verified identity.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Holehe
 URL: https://github.com/megadose/holehe
@@ -150,6 +195,8 @@ Inputs: email
 Coverage: global
 Exposure or candidate account signals; these do not identify the current owner.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Hunter.io
 URL: https://hunter.io/
@@ -157,6 +204,8 @@ Inputs: website, company, email
 Coverage: global
 Published contact or infrastructure leads; check provenance.
 A suggested address can be outdated; access limits apply.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Phonebook.cz
 URL: https://phonebook.cz/
@@ -164,6 +213,8 @@ Inputs: website, company, email
 Coverage: global
 Published contact or infrastructure leads; check provenance.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### SecurityTrails
 URL: https://securitytrails.com/
@@ -171,6 +222,8 @@ Inputs: website
 Coverage: global
 Domain and DNS context; historical associations need corroboration.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### DNSdumpster
 URL: https://dnsdumpster.com/
@@ -178,6 +231,8 @@ Inputs: website
 Coverage: global
 Domain and DNS context; historical associations need corroboration.
 Coverage is incomplete; shared infrastructure does not imply common ownership.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Subfinder
 URL: https://github.com/projectdiscovery/subfinder
@@ -185,6 +240,8 @@ Inputs: website
 Coverage: Unknown
 Candidate subdomains; verify current DNS and relevance.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### BuiltWith
 URL: https://builtwith.com/
@@ -192,6 +249,8 @@ Inputs: website
 Coverage: global
 Observed website technologies or indexed code matches.
 Detected technologies can be outdated; detailed reports may be paid.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Wayback Machine
 URL: https://web.archive.org/
@@ -199,6 +258,8 @@ Inputs: website
 Coverage: global
 Captured historical pages, with gaps in time and coverage.
 Pages may be missing or incomplete; snapshots do not prove ownership.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### ViewDNS.info
 URL: https://viewdns.info/
@@ -206,6 +267,8 @@ Inputs: website
 Coverage: global
 Domain and DNS context; historical associations need corroboration.
 Privacy services can hide registrant details; results may be historical.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### IPinfo
 URL: https://ipinfo.io/
@@ -213,6 +276,8 @@ Inputs: ip
 Coverage: global
 Network ownership and approximate network context, not a person’s location.
 IP geolocation cannot establish a person’s precise location.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### GreyNoise
 URL: https://www.greynoise.io/
@@ -220,6 +285,8 @@ Inputs: ip
 Coverage: global
 Observed or reported network activity; assess timing and context.
 Unobserved activity does not imply a safe IP.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### AbuseIPDB
 URL: https://www.abuseipdb.com/
@@ -227,6 +294,8 @@ Inputs: ip
 Coverage: global
 Observed or reported network activity; assess timing and context.
 Reports can be stale or mistaken; reputation is not a verdict.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### BGP.he.net
 URL: https://bgp.he.net/
@@ -234,6 +303,8 @@ Inputs: ip
 Coverage: global
 Network ownership and approximate network context, not a person’s location.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### TinEye
 URL: https://tineye.com/
@@ -241,6 +312,8 @@ Inputs: image
 Coverage: global
 Candidate matching images and source pages; compare dates and context.
 No result does not prove originality; indexed coverage is limited.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Yandex Images
 URL: https://yandex.com/images/
@@ -248,6 +321,8 @@ Inputs: image
 Coverage: global
 Candidate matching images and source pages; compare dates and context.
 Visual resemblance is not proof of the same event or person.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### OpenCorporates
 URL: https://opencorporates.com/
@@ -255,6 +330,8 @@ Inputs: company, person
 Coverage: global
 Company records and, where available, named officers.
 Coverage and freshness vary by jurisdiction; verify against the official registry.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Crunchbase
 URL: https://www.crunchbase.com/
@@ -262,6 +339,8 @@ Inputs: company, person
 Coverage: global
 Reported company and professional background; corroborate primary records.
 Access may be limited or paid; profiles are secondary sources.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Companies House
 URL: https://find-and-update.company-information.service.gov.uk/
@@ -269,6 +348,8 @@ Inputs: company, person
 Coverage: uk
 Company records and, where available, named officers.
 UK only; a filed statement is not an independent guarantee of accuracy.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### LinkedIn
 URL: https://www.linkedin.com/
@@ -276,6 +357,8 @@ Inputs: person, company, username
 Coverage: global
 Candidate public profiles and professional context.
 Profiles are self-reported; visibility can require an account.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### DeHashed
 URL: https://dehashed.com/
@@ -283,6 +366,9 @@ Inputs: email
 Coverage: global
 Exposure or candidate account signals; these do not identify the current owner.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Contains leaked credentials and personal data. Use only for lawful security assessments or to verify your own account exposure. Never use retrieved credentials for unauthorized access.
 
 ### LeakCheck.io
 URL: https://leakcheck.io/
@@ -290,6 +376,9 @@ Inputs: email
 Coverage: global
 Exposure or candidate account signals; these do not identify the current owner.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Returned data may include passwords and personal identifiers. Use only for authorized exposure assessment. Do not store or redistribute returned credential data.
 
 ### Breach Directory
 URL: https://breachdirectory.org/
@@ -297,6 +386,9 @@ Inputs: email
 Coverage: global
 Exposure or candidate account signals; these do not identify the current owner.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Contains leaked personal data. Use only for authorized exposure assessment.
 
 ### VirusTotal
 URL: https://www.virustotal.com/
@@ -304,6 +396,8 @@ Inputs: website, ip, document
 Coverage: global
 Reputation records or analysis reports; submitting a URL may trigger visits.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### URLScan.io
 URL: https://urlscan.io/
@@ -311,6 +405,8 @@ Inputs: website, ip, document
 Coverage: global
 Reputation records or analysis reports; submitting a URL may trigger visits.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### AlienVault OTX
 URL: https://otx.alienvault.com/
@@ -318,6 +414,8 @@ Inputs: ip, website
 Coverage: Unknown
 Shared indicator and threat-context records; compare sources and dates.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Social Blade
 URL: https://socialblade.com/
@@ -325,6 +423,8 @@ Inputs: username
 Coverage: global
 Candidate account pages or public account context, not verified identity.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Nitter
 URL: https://nitter.net/
@@ -332,6 +432,8 @@ Inputs: username
 Coverage: global
 Candidate account pages or public account context, not verified identity.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Social Analyzer
 URL: https://github.com/qeeqbox/social-analyzer
@@ -339,6 +441,8 @@ Inputs: username
 Coverage: global
 Candidate account pages or public account context, not verified identity.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Google Earth
 URL: https://earth.google.com/
@@ -346,6 +450,8 @@ Inputs: location
 Coverage: global
 Map, imagery or location clues; check capture date and multiple landmarks.
 Imagery dates vary; current buildings or roads may differ.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### FOCA
 URL: https://github.com/ElevenPaths/FOCA
@@ -353,6 +459,8 @@ Inputs: image, document, video
 Coverage: global
 File metadata that may be missing or altered.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### SEC EDGAR
 URL: https://www.sec.gov/cgi-bin/browse-edgar
@@ -360,6 +468,8 @@ Inputs: company, person, document
 Coverage: us
 Public filings; names need context and matching identifiers.
 Covers SEC filers, not every US business.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### PACER
 URL: https://pacer.uscourts.gov/
@@ -367,6 +477,8 @@ Inputs: person, company
 Coverage: us
 Candidate court records; coverage and access vary.
 Federal scope, not all state courts. A name or allegation does not establish identity or outcome.
+Review: Manually reviewed
+Source documentation checked 2026-10-03: https://pacer.uscourts.gov/find-case
 
 ### ICIJ Offshore Leaks Database
 URL: https://offshoreleaks.icij.org/
@@ -374,6 +486,8 @@ Inputs: person, company
 Coverage: global
 Candidate entries with source references; a match is not an identity conclusion.
 The datasets are historical and incomplete. Inclusion does not itself imply illegal conduct.
+Review: Manually reviewed
+Source documentation checked 2026-10-03: https://offshoreleaks.icij.org/pages/about
 
 ### OpenSanctions
 URL: https://www.opensanctions.org/
@@ -381,6 +495,8 @@ Inputs: person, company
 Coverage: global
 Candidate entries with source references; a match is not an identity conclusion.
 Name matches are not identity conclusions. Dataset coverage and update dates vary.
+Review: Manually reviewed
+Source documentation checked 2026-10-03: https://www.opensanctions.org/docs/
 
 ### MuckRock
 URL: https://www.muckrock.com/
@@ -388,6 +504,8 @@ Inputs: company, person, document
 Coverage: us
 Released public-record documents and request context; access and fulfilment vary.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### GovInfo
 URL: https://www.govinfo.gov/
@@ -395,6 +513,8 @@ Inputs: company, person, document
 Coverage: us
 Published documents; examine the original and its jurisdiction.
 US federal coverage; a name mention does not establish identity.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Judyrecords
 URL: https://www.judyrecords.com/
@@ -402,6 +522,8 @@ Inputs: person, company
 Coverage: us
 Candidate court records; coverage and access vary.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### World Bank Contracts
 URL: https://projects.worldbank.org/en/projects-operations/procurement
@@ -409,6 +531,8 @@ Inputs: company, person, document
 Coverage: global
 Published documents; examine the original and its jurisdiction.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### InVID / WeVerify
 URL: https://www.invid-project.eu/tools-and-resources/invid-verification-plugin/
@@ -416,6 +540,8 @@ Inputs: video, image, news
 Coverage: global
 Video analysis clues to compare with source pages and independent evidence.
 Requires a browser extension; findings still need corroboration.
+Review: Manually reviewed
+Source documentation checked 2026-10-03: https://www.invid-project.eu/tools-and-services/invid-verification-plugin/
 
 ### Hunchly
 URL: https://hunch.ly/
@@ -423,6 +549,8 @@ Inputs: website
 Coverage: global
 Captured research pages for later review.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### FotoForensics
 URL: https://fotoforensics.com/
@@ -430,6 +558,8 @@ Inputs: image
 Coverage: global
 Image analysis signals; these do not independently establish authenticity.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### AI Image Detector (Hive)
 URL: https://hivemoderation.com/ai-generated-content-detection
@@ -437,6 +567,8 @@ Inputs: image
 Coverage: global
 Image analysis signals; these do not independently establish authenticity.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Deepware Scanner
 URL: https://scanner.deepware.ai/
@@ -444,6 +576,8 @@ Inputs: video, image, news
 Coverage: global
 Video analysis clues to compare with source pages and independent evidence.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Skopenow
 URL: https://www.skopenow.com/
@@ -451,6 +585,9 @@ Inputs: website, username, email, ip
 Coverage: Unknown
 Collected leads or relationship views; validate each underlying source.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Automated aggregation of public social data. Use only for authorized investigations in compliance with local privacy laws. Jurisdictions vary on legality of social media evidence.
 
 ### ANY.RUN
 URL: https://any.run/
@@ -458,6 +595,8 @@ Inputs: document, website
 Coverage: Unknown
 File or URL analysis reports; submissions can be shared or trigger network activity.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Hybrid Analysis
 URL: https://www.hybrid-analysis.com/
@@ -465,6 +604,8 @@ Inputs: document, website
 Coverage: Unknown
 File or URL analysis reports; submissions can be shared or trigger network activity.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### MalwareBazaar
 URL: https://bazaar.abuse.ch/
@@ -472,6 +613,9 @@ Inputs: file_hash
 Coverage: Unknown
 Candidate sample records by file hash; confirm the exact file match.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Contains live malware samples. Download and execute only in isolated, air-gapped analysis environments. Do not run samples on production or personal systems.
 
 ### PhishTank
 URL: https://phishtank.org/
@@ -479,6 +623,8 @@ Inputs: website, ip, document
 Coverage: global
 Reputation records or analysis reports; submitting a URL may trigger visits.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### URLVoid
 URL: https://www.urlvoid.com/
@@ -486,6 +632,8 @@ Inputs: website, ip, document
 Coverage: global
 Reputation records or analysis reports; submitting a URL may trigger visits.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Filescan.io
 URL: https://www.filescan.io/
@@ -493,6 +641,8 @@ Inputs: document, website
 Coverage: Unknown
 File or URL analysis reports; submissions can be shared or trigger network activity.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### URLhaus
 URL: https://urlhaus.abuse.ch/
@@ -500,6 +650,8 @@ Inputs: website, ip, document
 Coverage: global
 Reputation records or analysis reports; submitting a URL may trigger visits.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Ahmia
 URL: https://ahmia.fi/
@@ -507,6 +659,9 @@ Inputs: query
 Coverage: Unknown
 Indexed onion-site search results; availability and content need review.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Use only for lawful, authorized research. Do not use Ahmia results to identify, access, or interact with illegal services. Dark web research carries legal risk in some jurisdictions.
 
 ### DarkSearch.io
 URL: https://darksearch.io/
@@ -514,6 +669,9 @@ Inputs: query
 Coverage: Unknown
 Indexed onion-site search results; availability and content need review.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Index-based searching only. Results must never be used to locate, access, or transact with illegal services. Ensure research complies with local computer crime and privacy laws.
 
 ### Tor Browser
 URL: https://www.torproject.org/download/
@@ -521,6 +679,9 @@ Inputs: preparation
 Coverage: Unknown
 Research environment or communication support; not a subject lookup.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Tor Browser is a legitimate privacy tool. Use only for lawful research. Do not access or transact with illegal services. Exiting Tor to clearnet still exposes exit node IP to destination servers.
 
 ### DarkTracer
 URL: https://darktracer.com/
@@ -528,6 +689,9 @@ Inputs: website, email
 Coverage: Unknown
 Exposure-monitoring leads with service-specific coverage and access.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Platform aggregates stolen credential data. Use only to protect organizations you are authorized to monitor. Do not use for personal credential collection or unauthorized access.
 
 ### Tails OS
 URL: https://tails.boum.org/
@@ -535,6 +699,8 @@ Inputs: preparation
 Coverage: Unknown
 Research environment or communication support; not a subject lookup.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Whonix
 URL: https://www.whonix.org/
@@ -542,6 +708,8 @@ Inputs: preparation
 Coverage: Unknown
 Research environment or communication support; not a subject lookup.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### VeraCrypt
 URL: https://www.veracrypt.fr/
@@ -549,6 +717,8 @@ Inputs: preparation
 Coverage: Unknown
 Research environment or communication support; not a subject lookup.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Mullvad VPN
 URL: https://mullvad.net/
@@ -556,6 +726,8 @@ Inputs: preparation
 Coverage: Unknown
 Research environment or communication support; not a subject lookup.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Signal
 URL: https://signal.org/
@@ -563,6 +735,8 @@ Inputs: preparation
 Coverage: Unknown
 Research environment or communication support; not a subject lookup.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### BrowserLeaks
 URL: https://browserleaks.com/
@@ -570,6 +744,8 @@ Inputs: preparation
 Coverage: Unknown
 Research environment or communication support; not a subject lookup.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### PhoneInfoga
 URL: https://github.com/sundowndev/phoneinfoga
@@ -577,6 +753,9 @@ Inputs: phone
 Coverage: Unknown
 Number format or reported context; coverage varies and labels may be wrong.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Use only for phone numbers you are authorized to investigate. Phone number lookups may constitute surveillance in some jurisdictions. Confirm legal basis before use.
 
 ### TrueCaller
 URL: https://www.truecaller.com/
@@ -584,6 +763,9 @@ Inputs: phone
 Coverage: Unknown
 Number format or reported context; coverage varies and labels may be wrong.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Data is crowd-sourced from user contact lists without explicit consent of the individuals named. Results may be inaccurate. Do not use as sole identifying evidence. Consider local privacy laws before use.
 
 ### Numverify
 URL: https://numverify.com/
@@ -591,6 +773,8 @@ Inputs: phone
 Coverage: Unknown
 Number format or reported context; coverage varies and labels may be wrong.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### OpenCNAM
 URL: https://www.opencnam.com/
@@ -598,6 +782,8 @@ Inputs: phone
 Coverage: Unknown
 Number format or reported context; coverage varies and labels may be wrong.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### CallerIDTest
 URL: https://www.calleridtest.com/
@@ -605,6 +791,8 @@ Inputs: phone
 Coverage: Unknown
 Number format or reported context; coverage varies and labels may be wrong.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### SunCalc
 URL: https://www.suncalc.org/
@@ -612,6 +800,8 @@ Inputs: location
 Coverage: global
 Map, imagery or location clues; check capture date and multiple landmarks.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Mapillary
 URL: https://www.mapillary.com/
@@ -619,6 +809,8 @@ Inputs: location
 Coverage: global
 Map, imagery or location clues; check capture date and multiple landmarks.
 Coverage varies; images are contributed and may be old.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Sentinel Hub
 URL: https://www.sentinel-hub.com/
@@ -626,6 +818,8 @@ Inputs: location
 Coverage: global
 Map, imagery or location clues; check capture date and multiple landmarks.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Overpass Turbo
 URL: https://overpass-turbo.eu/
@@ -633,6 +827,8 @@ Inputs: location
 Coverage: global
 Map, imagery or location clues; check capture date and multiple landmarks.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Blockchain.com Explorer
 URL: https://www.blockchain.com/explorer
@@ -640,6 +836,8 @@ Inputs: crypto
 Coverage: global
 Network-specific public transaction or attribution leads, not proven real identities.
 Network coverage varies; transactions do not identify a person by themselves.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Etherscan
 URL: https://etherscan.io/
@@ -647,6 +845,8 @@ Inputs: crypto
 Coverage: global
 Network-specific public transaction or attribution leads, not proven real identities.
 Address labels do not by themselves prove real-world identity.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Breadcrumbs
 URL: https://www.breadcrumbs.app/
@@ -654,6 +854,8 @@ Inputs: crypto
 Coverage: global
 Network-specific public transaction or attribution leads, not proven real identities.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Arkham Intelligence
 URL: https://platform.arkhamintelligence.com/
@@ -661,6 +863,9 @@ Inputs: crypto
 Coverage: global
 Network-specific public transaction or attribution leads, not proven real identities.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Arkham de-anonymizes wallet holders by linking on-chain addresses to real-world identities, including private individuals. Use only for authorized investigative or compliance purposes.
 
 ### Bubblemaps
 URL: https://bubblemaps.io/
@@ -668,6 +873,8 @@ Inputs: crypto
 Coverage: global
 Network-specific public transaction or attribution leads, not proven real identities.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Blockchair
 URL: https://blockchair.com/
@@ -675,6 +882,8 @@ Inputs: crypto
 Coverage: global
 Network-specific public transaction or attribution leads, not proven real identities.
 Check chain-specific fields and availability; coverage is not universal.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### MetaSleuth
 URL: https://metasleuth.io/
@@ -682,6 +891,8 @@ Inputs: crypto
 Coverage: global
 Network-specific public transaction or attribution leads, not proven real identities.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### OXT
 URL: https://oxt.me/
@@ -689,6 +900,8 @@ Inputs: crypto
 Coverage: global
 Network-specific public transaction or attribution leads, not proven real identities.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Dune Analytics
 URL: https://dune.com/
@@ -696,6 +909,8 @@ Inputs: crypto
 Coverage: global
 Network-specific public transaction or attribution leads, not proven real identities.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Crystal Intelligence
 URL: https://crystalintelligence.com/
@@ -703,6 +918,8 @@ Inputs: crypto
 Coverage: global
 Network-specific public transaction or attribution leads, not proven real identities.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Chainalysis Reactor
 URL: https://www.chainalysis.com/chainalysis-reactor/
@@ -710,6 +927,9 @@ Inputs: crypto
 Coverage: global
 Network-specific public transaction or attribution leads, not proven real identities.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Uses proprietary KYC data from exchange partners to de-anonymize wallet holders; access implies legal authority or enterprise compliance use case.
 
 ### Hyperbot
 URL: https://hyperbot.network/
@@ -717,6 +937,9 @@ Inputs: crypto
 Coverage: global
 Network-specific public transaction or attribution leads, not proven real identities.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Wallet attribution and behavioral profiling of traders may expose pseudonymous individuals; use only for legitimate investigative or compliance purposes.
 
 ### Flightradar24
 URL: https://www.flightradar24.com/
@@ -724,6 +947,8 @@ Inputs: aircraft
 Coverage: Unknown
 Aircraft or flight observations; receiver coverage and timestamps limit interpretation.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### ADS-B Exchange
 URL: https://www.adsbexchange.com/
@@ -731,6 +956,8 @@ Inputs: aircraft
 Coverage: Unknown
 Aircraft or flight observations; receiver coverage and timestamps limit interpretation.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### MarineTraffic
 URL: https://www.marinetraffic.com/
@@ -738,6 +965,8 @@ Inputs: vessel
 Coverage: Unknown
 Vessel observations; identifiers and observation times need verification.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### OpenSky Network
 URL: https://opensky-network.org/
@@ -745,6 +974,8 @@ Inputs: aircraft
 Coverage: Unknown
 Aircraft or flight observations; receiver coverage and timestamps limit interpretation.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### WebSDR
 URL: http://www.websdr.org/
@@ -752,6 +983,8 @@ Inputs: radio_signal
 Coverage: Unknown
 Radio reference material or received signals; interpretation requires technical context.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Signal Identification Wiki
 URL: https://www.sigidwiki.com/
@@ -759,6 +992,8 @@ Inputs: radio_signal
 Coverage: Unknown
 Radio reference material or received signals; interpretation requires technical context.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### RadioReference
 URL: https://www.radioreference.com/
@@ -766,6 +1001,8 @@ Inputs: radio_signal
 Coverage: Unknown
 Radio reference material or received signals; interpretation requires technical context.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### LiveATC
 URL: https://www.liveatc.net/
@@ -773,6 +1010,8 @@ Inputs: radio_signal
 Coverage: Unknown
 Radio reference material or received signals; interpretation requires technical context.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### VesselFinder
 URL: https://www.vesselfinder.com/
@@ -780,6 +1019,8 @@ Inputs: vessel
 Coverage: Unknown
 Vessel observations; identifiers and observation times need verification.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### Airframes
 URL: https://airframes.io/
@@ -787,6 +1028,8 @@ Inputs: aircraft
 Coverage: Unknown
 Aircraft or flight observations; receiver coverage and timestamps limit interpretation.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### ZoomEye
 URL: https://www.zoomeye.org/
@@ -794,6 +1037,9 @@ Inputs: ip, website
 Coverage: global
 Indexed service observations that may be historical.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Use for passive enumeration and exposure assessment only. Do not use results to access, exploit, or interact with discovered devices without explicit authorization.
 
 ### FOFA
 URL: https://en.fofa.info/
@@ -801,6 +1047,9 @@ Inputs: ip, website
 Coverage: global
 Indexed service observations that may be historical.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Passive enumeration only. Do not attempt to access or exploit any discovered services without explicit written authorization.
 
 ### BinaryEdge
 URL: https://www.binaryedge.io/
@@ -808,6 +1057,9 @@ Inputs: ip, website
 Coverage: global
 Indexed service observations that may be historical.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Attack surface data should be used defensively to assess your own infrastructure, or in authorized security assessments. Do not use to target or interact with third-party systems.
 
 ### Onyphe
 URL: https://www.onyphe.io/
@@ -815,6 +1067,8 @@ Inputs: ip, website
 Coverage: global
 Indexed service observations that may be historical.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### LeakIX
 URL: https://leakix.net/
@@ -822,6 +1076,9 @@ Inputs: ip, website
 Coverage: global
 Indexed service observations that may be historical.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
+Usage caution: Data reflects real misconfigured production systems. Use only for assessing your own infrastructure or reporting to asset owners. Do not access or extract data from discovered exposed services.
 
 ### Criminal IP
 URL: https://www.criminalip.io/
@@ -829,6 +1086,8 @@ Inputs: ip, website
 Coverage: global
 Indexed service observations that may be historical.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### FullHunt
 URL: https://fullhunt.io/
@@ -836,6 +1095,8 @@ Inputs: ip, website
 Coverage: global
 Indexed service observations that may be historical.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### PublicWWW
 URL: https://publicwww.com/
@@ -843,6 +1104,8 @@ Inputs: website
 Coverage: global
 Observed website technologies or indexed code matches.
 Check original source requirements; candidate matches need corroboration.
+Review: Manually reviewed
+Source documentation: No check recorded
 
 ### 国家企业信用信息公示系统 (GSXT)
 URL: https://www.gsxt.gov.cn/
@@ -850,6 +1113,8 @@ Inputs: company
 Coverage: cn
 Company records and, where available, named officers.
 Mainland China; access may require verification. Automated access was blocked during this review; the full search flow has not been tested.
+Review: Pending human review
+Source documentation checked 2026-10-03: https://hnsggzyjy.henan.gov.cn/jyxx/002002/002002001/20260305/f294e07c-bfb6-4c63-bdd8-60f7b405ef58.html
 
 ### 經濟部商工登記公示資料查詢 (FindBiz)
 URL: https://findbiz.nat.gov.tw/
@@ -857,6 +1122,8 @@ Inputs: company
 Coverage: tw
 Company records and, where available, named officers.
 Taiwan registrations only. Automated access was blocked during this review; the full search flow has not been tested.
+Review: Pending human review
+Source documentation checked 2026-10-03: https://findbiz.nat.gov.tw/
 
 ### 香港公司註冊處電子查冊 (Hong Kong Companies Registry)
 URL: https://www.e-services.cr.gov.hk/
@@ -864,6 +1131,8 @@ Inputs: company
 Coverage: hk
 Company records and, where available, named officers.
 Hong Kong registrations; reports and document products may have fees. Review the current service fee schedule.
+Review: Pending human review
+Source documentation checked 2026-10-03: https://www.cr.gov.hk/en/electronic/e-servicesportal/faq/e-search.htm
 
 ### Google Search
 URL: https://www.google.com/advanced_search
@@ -871,6 +1140,8 @@ Inputs: company, person, website, document, news, academic
 Coverage: global
 Indexed pages; use primary sources and independent corroboration.
 Indexed results are incomplete and are not verified answers.
+Review: Manually reviewed
+Source documentation checked 2026-10-03: https://support.google.com/websearch/answer/2466433
 
 ### Google Scholar
 URL: https://scholar.google.com/
@@ -878,6 +1149,8 @@ Inputs: academic, document, person
 Coverage: global
 Publication records, versions and citations; full text may require subscription.
 Full text may require subscription; citations alone do not establish quality.
+Review: Manually reviewed
+Source documentation checked 2026-10-03: https://scholar.google.com/intl/en/scholar/help.html
 
 ### Google Fact Check Explorer
 URL: https://toolbox.google.com/factcheck/explorer
@@ -885,6 +1158,8 @@ Inputs: news
 Coverage: global
 Published fact checks; read the cited evidence and original claim.
 Coverage is limited; no check found does not establish truth.
+Review: Manually reviewed
+Source documentation checked 2026-10-03: https://toolbox.google.com/factcheck/explorer
 
 ### Full Fact
 URL: https://fullfact.org/
@@ -892,6 +1167,8 @@ Inputs: news
 Coverage: uk
 Read published fact checks and their cited sources, with a UK focus.
 A check applies to a specific claim and date. Read its evidence; no matching check is not proof of truth.
+Review: Manually reviewed
+Source documentation checked 2026-10-03: https://fullfact.org/about/
 
 ### 台灣事實查核中心 / Taiwan FactCheck Center
 URL: https://tfc-taiwan.org.tw/
@@ -899,6 +1176,8 @@ Inputs: news
 Coverage: tw
 Find Chinese-language fact checks and inspect the supporting evidence.
 A check applies to a specific claim and date. Read its evidence; no matching check is not proof of truth.
+Review: Manually reviewed
+Source documentation checked 2026-10-03: https://tfc-taiwan.org.tw/
 
 ### OSINT.link — Book companion resource directory
 URL: https://osint.link/
@@ -906,3 +1185,5 @@ Inputs: question
 Coverage: global
 Links grouped by research topic and introductory tutorials.
 This is a directory, not a subject lookup or verified database. Its individual links may change or become unavailable.
+Review: Manually reviewed
+Source documentation checked 2026-10-03: https://osint.link/

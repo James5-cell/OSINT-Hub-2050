@@ -15,6 +15,7 @@ export default function SiteLogo({ variant = 'full', className = '' }: SiteLogoP
       width={iconSize}
       height={iconSize}
       className="shrink-0"
+      aria-hidden="true"
     >
       {/* Outer gauge arc (~292 deg sweep, rounded end caps) */}
       <path

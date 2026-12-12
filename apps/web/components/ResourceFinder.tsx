@@ -1,7 +1,8 @@
 "use client";
-import { Fragment, Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import Link from "@/components/LocalizedLink";
 import { useRouter } from "next/navigation";
+import { localizedHref } from "@/lib/routes";
 import {
   ExternalLink,
   BookOpen,
@@ -10,43 +11,74 @@ import {
   X,
 } from "lucide-react";
 import { useLocale, getToolDescription } from "@/lib/locale-context";
-import { findResources, resourceDatabase } from "@/lib/resource-search";
-import type { ResourceMatch } from "@/lib/resource-search/types";
+import intents from "@/data/search/intents.json";
+import goals from "@/data/search/goals.json";
+import type { ResourceMatch, ResourceRole } from "@/lib/resource-search/types";
 import ResourceSearchBox from "./ResourceSearchBox";
 import KeywordChips from "./KeywordChips";
 import ResourceGuidance from "./ResourceGuidance";
 import ToolDetailPanel from "./ToolDetailPanel";
 import QueryWorkbench from "./QueryWorkbench";
 import SearchParamsSync from "./SearchParamsSync";
+import { getSearchQuery, protectSearchLocation, setSearchQuery } from "@/lib/search-query";
 
-export default function ResourceFinder({
-  directory = false,
-}: {
-  directory?: boolean;
+type FindResources = typeof import("@/lib/resource-search").findResources;
+const roleIds = ["direct", "pivot", "analysis", "support", "unknown"];
+const regionIds = ["us", "uk", "cn", "tw", "hk"];
+
+export default function ResourceFinder({ initial }: {
+  initial?: { items: ResourceMatch[]; count: number };
 }) {
+  const directory = initial !== undefined;
   const { locale, dict } = useLocale();
   const zh = locale === "zh-TW";
   const router = useRouter();
   const [paramsString, setParamsString] = useState("");
-  const handleSync = useCallback((next: string) => {
-    setParamsString(next);
+  const handleSync = useCallback(() => {
+    setParamsString(protectSearchLocation().searchParams.toString());
   }, []);
   const params = useMemo(
     () => new URLSearchParams(paramsString),
     [paramsString],
   );
-  const query = params.get("q") ?? "";
-  const region = params.get("region") ?? "all";
+  const query = getSearchQuery(params);
+  const requestedRegion = params.get("region") ?? "";
+  const region = regionIds.includes(requestedRegion) ? requestedRegion : "all";
   const freeOnly = params.get("free") === "1";
   const beginnerOnly = params.get("easy") === "1";
   const directOnly = params.get("direct") === "1";
   const knownCoverageOnly = params.get("known") === "1";
   const filtersActive = freeOnly || beginnerOnly || region !== "all" || directOnly || knownCoverageOnly;
-  const [limit, setLimit] = useState(directory ? 12 : 5);
+  const batchSize = directory ? 12 : 5;
+  const [limit, setLimit] = useState(batchSize);
   const [selected, setSelected] = useState<ResourceMatch | null>(null);
-  const stateKey = paramsString;
-  useEffect(() => setLimit(directory ? 12 : 5), [stateKey, directory]);
-  const response = useMemo(() => findResources(query, {
+  const [findResources, setFindResources] = useState<FindResources | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadAttempt, retryLoad] = useState(0);
+  const roleParam = params.get("role") ?? "";
+  const roleFilter = roleIds.includes(roleParam) ? roleParam as ResourceRole : "all";
+  const hasSearch = !!query.trim() || intents.some(intent => intent.id === params.get("intent"));
+  const showResults = directory || hasSearch || filtersActive || roleFilter !== "all";
+  const usingPreview = directory && !hasSearch && !filtersActive && roleFilter === "all";
+  const needsCatalogue = showResults && (!usingPreview || limit > batchSize);
+
+  useEffect(() => {
+    setLimit(batchSize);
+    setSelected(null);
+  }, [paramsString, batchSize]);
+  useEffect(() => {
+    if (!needsCatalogue || findResources) return;
+    let active = true;
+    setLoadFailed(false);
+    import("@/lib/resource-search").then(({ findResources }) => {
+      if (active) setFindResources(() => findResources);
+    }, () => {
+      if (active) setLoadFailed(true);
+    });
+    return () => { active = false; };
+  }, [needsCatalogue, findResources, loadAttempt]);
+
+  const response = useMemo(() => needsCatalogue && findResources ? findResources(query, {
     intent: params.get("intent") ?? undefined,
     goal: params.get("goal") ?? undefined,
     region,
@@ -54,25 +86,28 @@ export default function ResourceFinder({
     beginnerOnly,
     directOnly,
     knownCoverageOnly,
-  }), [query, params, region, freeOnly, beginnerOnly, directOnly, knownCoverageOnly]);
-  const { intent, goal, results } = response;
-  const roleFilter = params.get("role") ?? "all";
+  }) : null, [needsCatalogue, findResources, query, params, region, freeOnly, beginnerOnly, directOnly, knownCoverageOnly]);
+  const intent = response?.intent ?? null;
+  const goal = response?.goal ?? null;
+  const results = response?.results ?? (usingPreview ? initial.items : []);
   const visibleResults = results.filter(r => roleFilter === "all" || r.role === roleFilter);
+  const totalResults = response ? visibleResults.length : usingPreview ? initial.count : 0;
+  const failed = needsCatalogue && loadFailed;
+  const loading = needsCatalogue && !response && !failed;
   const roleLabels: Record<string, string> = zh
     ? { direct: "可從這類線索開始", pivot: "需要補充線索", analysis: "整理與分析", support: "研究準備", unknown: "用途待整理" }
     : { direct: "Start with this input", pivot: "Needs another clue", analysis: "Organise and analyse", support: "Research preparation", unknown: "Needs classification" };
   const kindLabels: Record<string, string> = zh ? {search: "搜尋工具", database: "資料庫", platform: "公開平台", software: "軟體", directory: "資源目錄", method: "方法資料集"} : {search: "Search tool", database: "Database", platform: "Public platform", software: "Software", directory: "Directory", method: "Method collection"};
-  const hasSearch = !!query.trim() || !!intent;
-  const showResults = directory || hasSearch;
-  function update(changes: Record<string, string | null>) {
+  function update(changes: Record<string, string | null>, nextSearch?: string) {
     const next = new URLSearchParams(paramsString);
+    if (nextSearch !== undefined) setSearchQuery(next, nextSearch);
     Object.entries(changes).forEach(([key, value]) =>
       value ? next.set(key, value) : next.delete(key),
     );
     const nextQuery = next.toString();
     setParamsString(nextQuery);
     router.push(
-      `${directory ? "/directory" : "/search"}${nextQuery ? `?${nextQuery}` : ""}`,
+      localizedHref(`${directory ? "/directory" : "/search"}${nextQuery ? `?${nextQuery}` : ""}`, locale),
       { scroll: false },
     );
   }
@@ -90,12 +125,12 @@ export default function ResourceFinder({
     { key: "easy", label: zh ? "適合新手" : "Beginner friendly", active: beginnerOnly },
     { key: "known", label: zh ? "地區已標註" : "Annotated coverage", active: knownCoverageOnly },
     { key: "direct", label: zh ? "可直接使用" : "Accepts this input", active: directOnly },
-    { key: "goal", label: resourceDatabase.goals.find(item => item.id === goal)?.label[locale], active: !!goal },
+    { key: "goal", label: goals.find(item => item.id === goal)?.label[locale], active: !!goal },
     { key: "role", label: roleLabels[roleFilter], active: roleFilter !== "all" },
   ].filter(filter => filter.active);
   function submitSearch(nextQuery: string) {
     if (nextQuery === query) return;
-    update({ q: nextQuery || null, intent: null, goal: null, role: null, direct: null });
+    update({ intent: null, goal: null, role: null, direct: null }, nextQuery);
   }
   const workbench = intent && ["person", "company", "website", "document", "news", "academic"].includes(intent.id)
     ? <QueryWorkbench key={intent.id} intent={intent.id} /> : null;
@@ -125,7 +160,12 @@ export default function ResourceFinder({
         </p>
       </header>
       <ResourceSearchBox query={query} onSearch={submitSearch} />
-      {!hasSearch && !directory && (
+      {params.has("lookup") && !query && (
+        <p className="resource-small mt-3" role="status">
+          {zh ? "原查詢保存在輸入的分頁。可在這裡重新輸入。" : "The original search is saved in its tab. Enter a new search here."}
+        </p>
+      )}
+      {!showResults && (
         <section className="mt-8">
           <h2 className="text-lg mb-4">
             {zh ? "選一個對象開始" : "Choose a starting point"}
@@ -133,8 +173,8 @@ export default function ResourceFinder({
           <KeywordChips all />
           <p className="resource-muted mt-5">
             {zh
-              ? "推薦的是網站和方法。輸入的姓名或公司名稱不會傳送到推薦網站。"
-              : "Results are websites and methods. Names and company names entered here are not sent to recommended websites."}
+              ? "自行輸入的查詢保存在這個分頁。開啟資源後可到來源網站查證。"
+              : "Custom searches stay in this tab. Open a resource to continue with the source."}
           </p>
           <Link className="resource-text-link mt-5" href="/learn">
             {zh ? "先了解 OSINT" : "Learn about OSINT first"}
@@ -144,50 +184,49 @@ export default function ResourceFinder({
       )}
       {showResults && (
         <>
+          {intent && (
+            <section
+              className="resource-scope mt-5"
+              aria-label={zh ? "查證目的" : "Research goal"}
+            >
+              <div className="flex flex-wrap justify-between items-center gap-3">
+                <h2 className="text-xl">
+                  {intent.label[locale]} · {zh ? "查證目的" : "Research goals"}
+                </h2>
+                <Link href={["company","person","image","website","news","document","academic","video","location"].includes(intent.id) ? `/tasks?task=${intent.id}` : "/learn"} className="resource-text-link">
+                  <BookOpen size={16} />
+                  {zh ? "查證方法與實作" : "Methods and practice"}
+                </Link>
+              </div>
+              <div className="resource-chips mt-4">
+                <button
+                  className="resource-chip"
+                  aria-pressed={!goal}
+                  onClick={() => update({ intent: intent.id, goal: "all", role: null })}
+                >
+                  {zh ? "所有目的" : "All goals"}
+                </button>
+                {goals
+                  .filter((g) => intent.goals.includes(g.id))
+                  .map((g) => (
+                    <button
+                      key={g.id}
+                      className="resource-chip"
+                      aria-pressed={goal === g.id}
+                      onClick={() => update({ intent: intent.id, goal: g.id, role: null })}
+                    >
+                      {g.label[locale]}
+                    </button>
+                  ))}
+              </div>
+            </section>
+          )}
           <details key={query} className="resource-filters mt-4">
             <summary>
               <SlidersHorizontal size={16} aria-hidden="true" />
-              {zh ? "調整結果" : "Refine results"}
+              {zh ? "篩選結果" : "Refine results"}
             </summary>
-            {intent && (
-              <section
-                className="resource-intent mt-7"
-                aria-label={zh ? "查證目的" : "Research goal"}
-              >
-                <div className="flex flex-wrap justify-between items-center gap-3">
-                  <h2 className="text-xl">
-                    {intent.label[locale]} · {zh ? "從這裡開始" : "Start here"}
-                  </h2>
-                  <Link href={["company","person","image","website","news","document","academic","video","location"].includes(intent.id) ? `/tasks?task=${intent.id}` : "/learn"} className="resource-text-link">
-                    <BookOpen size={16} />
-                    {zh ? "查證方法與實作" : "Methods and practice"}
-                  </Link>
-                </div>
-                <p className="resource-muted mt-2">{intent.hint[locale]}</p>
-                <div className="resource-chips mt-4">
-                  <button
-                    className="resource-chip"
-                    aria-pressed={!goal}
-                    onClick={() => update({ intent: intent.id, goal: "all", role: null })}
-                  >
-                    {zh ? "所有目的" : "All goals"}
-                  </button>
-                  {resourceDatabase.goals
-                    .filter((g) => intent.goals.includes(g.id))
-                    .map((g) => (
-                      <button
-                        key={g.id}
-                        className="resource-chip"
-                        aria-pressed={goal === g.id}
-                        onClick={() => update({ intent: intent.id, goal: g.id, role: null })}
-                      >
-                        {g.label[locale]}
-                      </button>
-                    ))}
-                </div>
-                <p className="resource-lesson mt-5">{intent.lesson[locale]}</p>
-              </section>
-            )}
+            {intent && <div className="resource-small mt-2"><p>{intent.hint[locale]}</p><p className="mt-2">{intent.lesson[locale]}</p></div>}
             {hasSearch && !intent && !directory && (
               <div className="resource-refine mt-6">
                 <p>
@@ -196,7 +235,7 @@ export default function ResourceFinder({
                     : "What kind of subject is this? Choose a type for guided resource recommendations."}
                 </p>
                 <div className="resource-chips mt-3">
-                  {resourceDatabase.intents.slice(0, 5).map((i) => (
+                  {intents.map((i) => (
                     <button
                       className="resource-chip"
                       key={i.id}
@@ -208,8 +247,8 @@ export default function ResourceFinder({
                 </div>
               </div>
             )}
-            <div className="flex flex-wrap items-center gap-5 mt-4">
-              <label className="flex items-center gap-2">
+            <div className="resource-filter-controls mt-4">
+              <label className="resource-region-filter">
                 {zh ? "適用地區" : "Region"}
                 <select
                   aria-label={zh ? "適用地區" : "Region"}
@@ -286,7 +325,7 @@ export default function ResourceFinder({
                 : zh
                   ? "適合的資源"
                   : "Useful resources"}{" "}
-              <span className="resource-muted">({visibleResults.length})</span>
+              {!loading && !failed && <span className="resource-muted">({totalResults})</span>}
             </h2>
           </div>
           {activeFilters.length > 0 && (
@@ -299,7 +338,16 @@ export default function ResourceFinder({
               ))}
             </div>
           )}
-          {results.length === 0 && (
+          {loading && <p role="status" className="resource-muted">{zh ? "正在載入資源…" : "Loading resources…"}</p>}
+          {failed && (
+            <p role="status" className="resource-muted">
+              {zh ? "資源暫時無法載入。" : "Resources could not be loaded."}{" "}
+              <button type="button" className="resource-text-link" onClick={() => retryLoad(n => n + 1)}>
+                {zh ? "重新載入資源" : "Retry loading resources"}
+              </button>
+            </p>
+          )}
+          {!loading && !failed && visibleResults.length === 0 && (
             <section className="resource-empty">
               <h3 className="text-xl mb-3">
                 {zh ? "目前沒有匹配的資源" : "No matching resources yet"}
@@ -312,7 +360,12 @@ export default function ResourceFinder({
               <div className="mt-5">
                 <KeywordChips all />
               </div>
-              {(filtersActive || goal) && (
+              {roleFilter !== "all" && results.length > 0 && (
+                <button type="button" className="resource-secondary mt-5" onClick={() => update({ role: null })}>
+                  {zh ? "查看所有用途" : "Show resources in all roles"}
+                </button>
+              )}
+              {(filtersActive || goal || roleFilter !== "all") && (
                 <button
                   className="resource-secondary mt-5"
                   onClick={() =>
@@ -332,13 +385,11 @@ export default function ResourceFinder({
               )}
             </section>
           )}
-          {visibleResults.length === 0 && results.length > 0 && <p className="resource-muted">{zh ? "這個用途目前沒有結果，請選擇全部相關資源。" : "No resources in this role; choose all related resources."}</p>}
           <div className="resource-results">
-            {visibleResults.slice(0, limit).map((item, index) => {
+            {visibleResults.slice(0, limit).map((item) => {
               const { resource: r, role } = item;
               return (
-                <Fragment key={r.id}>
-                  <article className="resource-result">
+                <article key={r.id} className="resource-result">
                     <div className="flex flex-wrap justify-between gap-3">
                       <div>
                         <h3 className="text-xl">{r.name}</h3>
@@ -373,6 +424,7 @@ export default function ResourceFinder({
                         href={r.url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={zh ? `打開網站／工具：${r.name}` : `Open resource: ${r.name}`}
                       >
                         {zh ? "打開網站／工具" : "Open resource"}
                         <ExternalLink size={16} aria-hidden="true" />
@@ -380,26 +432,25 @@ export default function ResourceFinder({
                       <button
                         className="resource-text-link"
                         onClick={() => setSelected(item)}
+                        aria-label={zh ? `完整介紹：${r.name}` : `Full details: ${r.name}`}
                       >
                         {zh ? "完整介紹" : "Full details"}
                       </button>
                     </div>
-                  </article>
-                  {index === 0 && workbench}
-                </Fragment>
+                </article>
               );
             })}
           </div>
-          {visibleResults.length === 0 && workbench}
-          {limit < visibleResults.length && (
+          {!loading && !failed && limit < totalResults && (
             <button
               className="resource-secondary mx-auto mt-6"
-              onClick={() => setLimit((n) => n + (directory ? 12 : 5))}
+              onClick={() => setLimit((n) => n + batchSize)}
             >
               {zh ? "顯示更多資源" : "Show more resources"} (
-              {visibleResults.length - limit})
+              {totalResults - limit})
             </button>
           )}
+          {workbench}
           {!directory && (
             <Link className="resource-text-link mt-8" href="/directory">
               {zh ? "瀏覽完整工具目錄" : "Browse the full resource directory"}

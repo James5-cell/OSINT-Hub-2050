@@ -1,5 +1,8 @@
 # Link Check Report for Awesome-OSINT-For-Everything
 
+> Historical report from the former Markdown catalogue. The current checks
+> and contribution steps are described in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Overview
 
 This document provides information about the link checking infrastructure for this repository and recommendations for maintaining link health.

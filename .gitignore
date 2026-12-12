@@ -56,9 +56,8 @@ link-check-summary.md
 # Temporary files from atomic writes
 *.json.tmp
 
-# Node / Next.js (frontend — not yet in scope)
+# Node / Next.js
 node_modules/
-package-lock.json
 .next/
 out/
 apps/web/.next/

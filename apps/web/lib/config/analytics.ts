@@ -6,8 +6,6 @@ export const GA_PROJECT_ID =
   process.env.NEXT_PUBLIC_GA_ID ||
   "G-EGTETEHBWV";
 
-export const GA_MEASUREMENT_ID = GA_PROJECT_ID;
-
 export const GA_PROJECT_NAME =
   process.env.NEXT_PUBLIC_GA_PROJECT_NAME || "osint_navigator";
 
@@ -22,7 +20,8 @@ export const UMAMI_SCRIPT_URL =
   process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL ||
   "https://pulse.postsoma-2050.website/pulse.js";
 
-export const isGoogleAnalyticsEnabled = process.env.NODE_ENV === "production";
+export const analyticsEnabled = process.env.NODE_ENV === "production" &&
+  process.env.NEXT_PUBLIC_ANALYTICS_ENABLED !== "false";
 
 export const CROSS_DOMAIN_LIST = [
   "postsoma-2050.website",

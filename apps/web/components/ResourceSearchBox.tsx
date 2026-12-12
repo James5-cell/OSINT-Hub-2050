@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { localizedHref } from "@/lib/routes";
 import { Search, ArrowRight } from "lucide-react";
 import { useLocale } from "@/lib/locale-context";
+import { setSearchQuery } from "@/lib/search-query";
 
 export default function ResourceSearchBox({
   query = "",
@@ -23,8 +25,13 @@ export default function ResourceSearchBox({
       onSubmit={(e) => {
         e.preventDefault();
         const q = draft.trim();
-        if (onSearch) onSearch(q);
-        else router.push(q ? `/search?q=${encodeURIComponent(q)}` : "/search");
+        if (onSearch) {
+          onSearch(q);
+        } else {
+          const params = new URLSearchParams();
+          setSearchQuery(params, q);
+          router.push(localizedHref(params.size ? `/search?${params}` : "/search", locale));
+        }
       }}
     >
       <label htmlFor="resource-query" className="sr-only">

@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/LocalizedLink";
 import { useLocale } from "@/lib/locale-context";
 export default function AboutContent() {
   const { locale } = useLocale();

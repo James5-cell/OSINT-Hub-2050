@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/LocalizedLink";
 import { useLocale } from "@/lib/locale-context";
 import searchIntents from "@/data/search/intents.json";
 export default function KeywordChips({ all = false }: { all?: boolean }) {

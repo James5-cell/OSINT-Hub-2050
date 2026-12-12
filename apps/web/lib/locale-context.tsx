@@ -7,26 +7,23 @@ import {
   useEffect,
   type ReactNode,
 } from "react";
-import { usePathname } from "next/navigation";
 import { DEFAULT_LOCALE, DICT, type Locale } from "./i18n";
 import type { Tool } from "./types";
+import { localizedHref } from "./routes";
+import { protectSearchLocation } from "./search-query";
 
 const LS_LOCALE   = "osint-hub-locale";
 const LS_SETTINGS = "osint-hub-settings";
 
 /* ── App settings interface ──────────────────────────────────── */
-export type DefaultStartView = "index" | "workflows" | "search";
-
 export interface AppSettings {
   showFullEthicalGuidance: boolean;
   showMascot: boolean;
-  defaultStartView:        DefaultStartView;
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
   showFullEthicalGuidance: true,
   showMascot: false,
-  defaultStartView:        "index",
 };
 
 /* ── Context type ────────────────────────────────────────────── */
@@ -47,61 +44,35 @@ const Ctx = createContext<LocaleCtx>({
 });
 
 /* ── Provider ────────────────────────────────────────────────── */
-export function LocaleProvider({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
-  const [locale,   setLocaleState]   = useState<Locale>(DEFAULT_LOCALE);
+export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
   const [settings, setSettingsState] = useState<AppSettings>(DEFAULT_SETTINGS);
 
-  // Hydrate from localStorage on mount (client only)
   useEffect(() => {
     try {
-      const savedLocale = localStorage.getItem(LS_LOCALE) as Locale | null;
-      if (savedLocale === "en" || savedLocale === "zh-TW") {
-        setLocaleState(savedLocale);
-      }
-
-      const savedSettings = localStorage.getItem(LS_SETTINGS);
-      if (savedSettings) {
-        setSettingsState((prev) => ({
-          ...prev,
-          ...JSON.parse(savedSettings),
-        }));
-      }
-    } catch {
-      // localStorage not available (SSR guard)
-    }
-  }, []);
-
-  function setLocale(l: Locale) {
-    setLocaleState(l);
-    try { localStorage.setItem(LS_LOCALE, l); } catch { /* ignore */ }
-  }
-
-  // Update dynamic SEO headers on locale switches
-  useEffect(() => {
-    try {
-      document.documentElement.lang = locale;
-      const d = DICT[locale];
-      if (d && d.seo) {
-        const titles: Record<string, { en: string; "zh-TW": string }> = {
-          "/": { en: d.seo.title, "zh-TW": d.seo.title },
-          "/search": { en: "Find resources — OSINT Hub", "zh-TW": "找資源 — OSINT Hub" },
-          "/directory": { en: "Resource directory — OSINT Hub", "zh-TW": "工具目錄 — OSINT Hub" },
-          "/tasks": { en: "Research tasks — OSINT Hub", "zh-TW": "查證任務 — OSINT Hub" },
-          "/learn": { en: "Learn OSINT — OSINT Hub", "zh-TW": "認識 OSINT — OSINT Hub" },
-          "/about": { en: "About — OSINT Hub", "zh-TW": "關於 — OSINT Hub" },
-        };
-        if (!titles[pathname]) return;
-        document.title = titles[pathname][locale];
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) {
-          metaDesc.setAttribute("content", d.seo.description);
+      const saved = JSON.parse(localStorage.getItem(LS_SETTINGS) ?? "null");
+      if (saved) setSettingsState({
+        showFullEthicalGuidance: typeof saved.showFullEthicalGuidance === "boolean"
+          ? saved.showFullEthicalGuidance : DEFAULT_SETTINGS.showFullEthicalGuidance,
+        showMascot: typeof saved.showMascot === "boolean" ? saved.showMascot : DEFAULT_SETTINGS.showMascot,
+      });
+      // Migrate the old browser-only preference at the public entry point.
+      if (window.location.pathname === "/") {
+        const previous = localStorage.getItem(LS_LOCALE);
+        localStorage.removeItem(LS_LOCALE);
+        if (previous === "zh-TW") {
+          const { pathname, search, hash } = protectSearchLocation();
+          window.location.replace(localizedHref(pathname + search + hash, previous));
         }
       }
-    } catch {
-      // localStorage/document not available in SSR context
-    }
-  }, [locale, pathname]);
+    } catch { /* Settings are also usable without local storage. */ }
+  }, []);
+
+  function setLocale(next: Locale) {
+    if (next === locale) return;
+    const { pathname, search, hash } = protectSearchLocation();
+    try { localStorage.removeItem(LS_LOCALE); } catch { /* Ignore unavailable settings storage. */ }
+    window.location.assign(localizedHref(pathname + search + hash, next));
+  }
 
   function updateSettings(patch: Partial<AppSettings>) {
     setSettingsState((prev) => {

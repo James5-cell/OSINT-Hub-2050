@@ -2,11 +2,14 @@ name: Check Markdown links
 
 on: push
 
+permissions:
+  contents: read
+
 jobs:
   markdown-link-check:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: gaurav-nelson/github-action-markdown-link-check@v1
       with:
         folder-path: 'docs'

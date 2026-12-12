@@ -5,14 +5,16 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "tsc --noEmit",
+    "start": "node scripts/serve-export.mjs",
+    "lint": "npm run typecheck",
     "search:build": "node ../../scripts/build_search_database.mjs",
     "prebuild": "npm run search:build",
     "predev": "npm run search:build",
-    "typecheck": "tsc --noEmit",
-    "test:search": "node --test ../../tests/search.test.mjs ../../tests/query-templates.test.mjs ../../tests/tasks.test.mjs ../../tests/data-validation.test.mjs",
-    "pretest:search": "npm run search:build"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:search": "node --test ../../tests/*.test.mjs",
+    "pretest:search": "npm run search:build",
+    "test:export": "node scripts/verify-export.mjs",
+    "test:mascot": "node scripts/verify-mascot.cjs"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",
@@ -29,8 +31,13 @@
     "@types/react-dom": "^19.1.4",
     "eslint": "^9.26.0",
     "eslint-config-next": "^15.3.2",
-    "postcss": "^8.5.3",
+    "postcss": "^8.5.32",
     "tailwindcss": "^4.1.6",
     "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "$postcss"
+    }
   }
 }

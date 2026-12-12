@@ -7,12 +7,17 @@ export function normalize(value) {
     .trim();
 }
 
+function termPattern(term, prefix = false) {
+  if (/[\u3400-\u9fff]/u.test(term)) return { test: text => text.includes(term) };
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const boundary = "[^\\p{L}\\p{N}_]";
+  const end = prefix ? "" : `($|${boundary})`;
+  return new RegExp(`(^|${boundary})${escaped}${end}`, "u");
+}
+
 export function matchesAlias(query, alias) {
-  const q = normalize(query),
-    a = normalize(alias);
-  if (/[\u3400-\u9fff]/u.test(a)) return q.includes(a);
-  const escaped = a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, "u").test(q);
+  const term = normalize(alias);
+  return Boolean(term && termPattern(term).test(normalize(query)));
 }
 
 function oneTypo(a, b) {
@@ -78,7 +83,7 @@ export function searchResources(database, index, query, options = {}) {
     database.goals.find(
       (g) =>
         intent.goals.includes(g.id) &&
-        g.aliases.some((a) => matchesAlias(q, a)),
+        [...g.aliases, ...Object.values(g.label)].some((a) => matchesAlias(q, a)),
     );
   const goal =
     options.goal === "all"
@@ -91,6 +96,13 @@ export function searchResources(database, index, query, options = {}) {
     : "all";
   const genericQuery =
     !!intent && intent.aliases.some((a) => normalize(a) === q);
+  const searchableText = q.length >= 3 || /[\u3400-\u9fff]/u.test(q);
+  const namePattern = searchableText ? termPattern(q, true) : null;
+  const textPattern = searchableText ? termPattern(q) : null;
+  const tokens = searchableText
+    ? q.split(/[\s,，]+/u).filter(token => token.length >= 2 || /[\u3400-\u9fff]/u.test(token))
+    : [];
+  const tokenPatterns = tokens.map(token => termPattern(token));
   const results = [];
   for (const resource of database.resources) {
     if (options.freeOnly && !["free", "open-source"].includes(resource.pricing))
@@ -117,12 +129,11 @@ export function searchResources(database, index, query, options = {}) {
     if (!entry) continue;
     const exact = q && (q === entry.name || q === normalize(resource.id));
     const nameMatch =
-      q && !genericQuery && (entry.name.includes(q) || oneTypo(q, entry.name));
-    const tokens = q.split(/[\s,，]+/u).filter(Boolean);
-    const coverage = tokens.length
-      ? tokens.filter((t) => entry.text.includes(t)).length / tokens.length
+      namePattern && !genericQuery && (namePattern.test(entry.name) || oneTypo(q, entry.name));
+    const coverage = tokenPatterns.length
+      ? tokenPatterns.filter(pattern => pattern.test(entry.text)).length / tokenPatterns.length
       : 0;
-    const textMatch = q && (entry.text.includes(q) || coverage >= 0.75);
+    const textMatch = textPattern && (textPattern.test(entry.text) || coverage >= 0.75);
     const guided =
       !!intent &&
       !!guide &&

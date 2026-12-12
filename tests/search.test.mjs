@@ -244,3 +244,12 @@ test('regional news sources match their documented editorial regions',()=>{
  assert.ok(!ids(search('新聞',{region:'tw'})).includes('full-fact'));
  assert.ok(ids(search('news',{region:'uk'})).includes('full-fact'));
 });
+
+test('short inputs and word boundaries avoid unrelated matches', () => {
+  assert.equal(search('a').results.length, 0);
+  assert.equal(search('i').results.length, 0);
+  assert.equal(search('foo_name').intent, null);
+  assert.equal(search('éname').intent, null);
+  assert.equal(search('emails').intent?.id, 'email');
+  assert.equal(search('圖片上下文').goal, 'image-context');
+});

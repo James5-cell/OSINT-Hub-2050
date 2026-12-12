@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect } from "react";
+import Link from "@/components/LocalizedLink";
 import { ExternalLink } from "lucide-react";
 import type { WorkflowDef } from "@/lib/workflows";
-import type { Locale } from "@/lib/i18n";
 import { useLocale } from "@/lib/locale-context";
 import { t, DICT } from "@/lib/i18n";
 
@@ -19,14 +17,12 @@ function ToolLinks({ names, urls }: { names: string[]; urls: Record<string, stri
   })}</div>;
 }
 
-export default function WorkflowDetailClient({ workflows, toolUrls }: {
-  workflows: Record<Locale, WorkflowDef>;
+export default function WorkflowDetailClient({ workflow: wf, toolUrls }: {
+  workflow: WorkflowDef;
   toolUrls: Record<string, string>;
 }) {
   const { dict, locale } = useLocale();
-  const wf = workflows[locale];
   const zh = locale === "zh-TW";
-  useEffect(() => { document.title = `${wf.title} — OSINT Hub`; }, [wf.title]);
   return (
     <main className="resource-learn workflow-detail mx-auto w-full max-w-4xl flex-1 px-5 py-10 sm:py-14">
       <nav className="workflow-breadcrumb" aria-label={zh ? "麵包屑導覽" : "Breadcrumb"}>

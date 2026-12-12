@@ -1,15 +1,13 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocalizedLink";
 import type { WorkflowSummary } from "@/lib/workflow-catalog";
-import type { Locale } from "@/lib/i18n";
 import { useLocale } from "@/lib/locale-context";
 import { t } from "@/lib/i18n";
 import WorkflowList from "./WorkflowList";
 
-export default function WorkflowsPageContent({ summaries }: { summaries: Record<Locale, WorkflowSummary[]> }) {
+export default function WorkflowsPageContent({ workflows }: { workflows: WorkflowSummary[] }) {
   const { dict, locale } = useLocale();
-  const workflows = summaries[locale];
   return (
     <main className="resource-learn mx-auto w-full max-w-5xl flex-1 px-5 py-10 sm:py-14">
       <nav aria-label={locale === "zh-TW" ? "麵包屑導覽" : "Breadcrumb"} className="workflow-breadcrumb">

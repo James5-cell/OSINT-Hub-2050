@@ -1,5 +1,8 @@
 # Link Checking Implementation Summary
 
+> Historical report from the former Markdown catalogue. The current checks
+> and contribution steps are described in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## What Was Done
 
 This implementation provides a comprehensive link checking infrastructure for the Awesome-OSINT-For-Everything repository to help maintain the health of 1,479+ links across the README.md file.

@@ -1,0 +1,34 @@
+name: Validate OSINT Hub
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_ANALYTICS_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/web/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm ci --prefix apps/web
+      - run: npm run typecheck --prefix apps/web
+      - run: npm run test:search --prefix apps/web
+      - run: npm run test:mascot --prefix apps/web
+      - run: npm run build --prefix apps/web
+      - run: npm run test:export --prefix apps/web
+      - run: git diff --exit-code -- apps/web/data/generated apps/web/public/llms-full.txt

@@ -5,22 +5,25 @@ type Snapshot = { key: string; progress: Progress; saved: boolean };
 
 const empty: Progress = { steps: [] };
 
-function readProgress(key: string): Progress {
+function readProgress(key: string, stepCount: number, choiceCount: number): Progress {
   const raw = localStorage.getItem(key);
   if (!raw) return empty;
   try {
     const data = JSON.parse(raw);
     if (!Array.isArray(data?.steps)) return empty;
+    const steps = data.steps.filter((step: unknown): step is number =>
+      typeof step === "number" && Number.isInteger(step) && step >= 0 && step < stepCount);
+    const answer = data.answer;
     return {
-      steps: data.steps.filter((step: unknown) => Number.isInteger(step)),
-      answer: Number.isInteger(data.answer) ? data.answer : undefined,
+      steps: [...new Set<number>(steps)],
+      answer: Number.isInteger(answer) && answer >= 0 && answer < choiceCount ? answer : undefined,
     };
   } catch {
     return empty;
   }
 }
 
-export function useTaskProgress(taskId: string) {
+export function useTaskProgress(taskId: string, stepCount: number, choiceCount: number) {
   const key = `osint-hub-task-v1-${taskId}`;
   const [state, setState] = useState<Snapshot | null>(null);
   const ready = state?.key === key;
@@ -29,7 +32,7 @@ export function useTaskProgress(taskId: string) {
   useEffect(() => {
     function load() {
       try {
-        setState({ key, progress: readProgress(key), saved: true });
+        setState({ key, progress: readProgress(key, stepCount, choiceCount), saved: true });
       } catch {
         setState({ key, progress: empty, saved: false });
       }
@@ -40,13 +43,13 @@ export function useTaskProgress(taskId: string) {
     load();
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
-  }, [key]);
+  }, [key, stepCount, choiceCount]);
 
   function update(change: (current: Progress) => Progress) {
     if (!ready) return;
     let next = change(progress);
     try {
-      if (state.saved) next = change(readProgress(key));
+      if (state.saved) next = change(readProgress(key, stepCount, choiceCount));
       localStorage.setItem(key, JSON.stringify(next));
       setState({ key, progress: next, saved: true });
     } catch {

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocalizedLink";
 import { ArrowRight } from "lucide-react";
 import type { WorkflowSummary } from "@/lib/workflow-catalog";
 import { useLocale } from "@/lib/locale-context";

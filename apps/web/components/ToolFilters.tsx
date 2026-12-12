@@ -1,7 +1,7 @@
 "use client";
 
 import { SlidersHorizontal, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type {
   FilterState,
   Pricing,
@@ -96,14 +96,19 @@ export default function ToolFilters({
   const { dict, locale } = useLocale();
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
+  const close = useCallback(() => {
+    setOpen(false);
+    toggleRef.current?.focus();
+  }, []);
   useEffect(() => {
     if (!open) return;
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") { setOpen(false); toggleRef.current?.focus(); }
+      if (event.key === "Escape") close();
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+  }, [open, close]);
   const activeCount = countActiveFilters(filters);
 
   function update<K extends keyof FilterState>(
@@ -123,8 +128,9 @@ export default function ToolFilters({
         type="button"
         ref={toggleRef}
         aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
         aria-label={locale === "zh-TW" ? `篩選${activeCount > 0 ? `，已啟用 ${activeCount} 項` : ""}` : `Filters${activeCount > 0 ? `, ${activeCount} active` : ""}`}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => open ? close() : setOpen(true)}
         className="flex items-center gap-2 rounded min-h-11 px-3 py-2 text-sm transition-all"
         style={{
           fontFamily: "var(--font-mono)",
@@ -154,7 +160,7 @@ export default function ToolFilters({
 
       {/* Dropdown */}
       {open && (
-        <div
+        <div id={panelId}
           className="absolute right-0 top-full z-30 mt-2 rounded-md animate-fade-in overflow-y-auto"
           style={{
             background: "var(--panel)",
@@ -204,7 +210,8 @@ export default function ToolFilters({
               <button
                 type="button"
                 aria-label={locale === "zh-TW" ? "關閉篩選" : "Close filter panel"}
-                onClick={() => setOpen(false)}
+                onClick={close}
+                className="min-h-11 min-w-11 inline-grid place-items-center rounded"
                 style={{ color: "var(--muted)" }}
                 onMouseOver={(e) =>
                   (e.currentTarget.style.color = "var(--text)")

@@ -1,7 +1,7 @@
 "use client";
 
-import { Suspense, useEffect, useRef } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import {
   CROSS_DOMAIN_LIST,
   GA_COGNITIVE_LAYER,
@@ -10,144 +10,126 @@ import {
   GA_ROLLUP_ID,
   UMAMI_SCRIPT_URL,
   UMAMI_WEBSITE_ID,
+  analyticsEnabled,
 } from "@/lib/config/analytics";
+import { protectSearchLocation } from "@/lib/search-query";
+
+interface UmamiPayload {
+  url: string;
+  referrer: string;
+}
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    umami?: { track: (customize: (payload: UmamiPayload) => UmamiPayload) => void };
   }
 }
 
-function isLocalHostname(hostname: string): boolean {
-  return (
-    hostname === "localhost" ||
-    hostname === "127.0.0.1" ||
-    hostname === "0.0.0.0" ||
-    hostname.endsWith(".local")
-  );
+const gaScriptId = "postsoma-ga4-gtag";
+const umamiScriptId = "postsoma-umami-script";
+
+function isLocalHostname(hostname: string) {
+  return ["localhost", "127.0.0.1", "0.0.0.0", "[::1]"].includes(hostname) || hostname.endsWith(".local");
 }
 
-function isValidGaId(id?: string): id is string {
-  return Boolean(
-    id &&
-      id !== "PENDING" &&
-      !id.startsWith("G-XXXXXXXX") &&
-      id.startsWith("G-")
-  );
+function isValidGaId(id: string) {
+  return /^G-[A-Z0-9]+$/i.test(id) && !id.startsWith("G-XXXXXXXX");
 }
 
-function AnalyticsTracker() {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const initializedRef = useRef(false);
-  const lastTrackedPathRef = useRef<string | null>(null);
-
-  const isProduction = process.env.NODE_ENV === "production";
-
-  useEffect(() => {
-    if (!isProduction || typeof window === "undefined") return;
-    if (isLocalHostname(window.location.hostname)) return;
-
-    const hasRollup = isValidGaId(GA_ROLLUP_ID);
-    const hasProject =
-      isValidGaId(GA_PROJECT_ID) && GA_PROJECT_ID !== GA_ROLLUP_ID;
-    const primaryGaId = hasRollup ? GA_ROLLUP_ID : hasProject ? GA_PROJECT_ID : "";
-
-    if (primaryGaId && !document.getElementById("postsoma-ga4-gtag")) {
-      const gtagScript = document.createElement("script");
-      gtagScript.id = "postsoma-ga4-gtag";
-      gtagScript.async = true;
-      gtagScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(primaryGaId)}`;
-      document.head.appendChild(gtagScript);
-
-      window.dataLayer = window.dataLayer || [];
-      const gtag = function gtag() {
-        // eslint-disable-next-line prefer-rest-params
-        window.dataLayer?.push(arguments);
-      };
-      window.gtag = window.gtag || gtag;
-
-      window.gtag("set", "linker", { domains: CROSS_DOMAIN_LIST });
-      window.gtag("js", new Date());
-      window.gtag("set", {
-        project_name: GA_PROJECT_NAME,
-        cognitive_layer: GA_COGNITIVE_LAYER,
-      });
-
-      if (hasRollup) {
-        window.gtag("config", GA_ROLLUP_ID, {
-          project_name: GA_PROJECT_NAME,
-          cognitive_layer: GA_COGNITIVE_LAYER,
-          send_page_view: false,
-        });
-      }
-
-      if (hasProject) {
-        window.gtag("config", GA_PROJECT_ID, {
-          project_name: GA_PROJECT_NAME,
-          cognitive_layer: GA_COGNITIVE_LAYER,
-          send_page_view: false,
-        });
-      }
-
-      // Wait for GA4 to read the incoming linker before cleaning the address bar.
-      const incomingLinker = new URLSearchParams(window.location.search).get("_gl");
-      if (incomingLinker !== null) {
-        const replaceState = window.history.replaceState.bind(window.history);
-        window.gtag("get", primaryGaId, "client_id", (clientId: unknown) => {
-          const url = new URL(window.location.href);
-          if (!clientId || url.searchParams.get("_gl") !== incomingLinker) return;
-          url.searchParams.delete("_gl");
-          replaceState(window.history.state, "", url);
-        });
-      }
-
-      initializedRef.current = true;
-    }
-
-    if (
-      UMAMI_WEBSITE_ID &&
-      UMAMI_SCRIPT_URL &&
-      !document.getElementById("postsoma-umami-script")
-    ) {
-      const umamiScript = document.createElement("script");
-      umamiScript.id = "postsoma-umami-script";
-      umamiScript.defer = true;
-      umamiScript.src = UMAMI_SCRIPT_URL;
-      umamiScript.setAttribute("data-website-id", UMAMI_WEBSITE_ID);
-      document.head.appendChild(umamiScript);
-    }
-  }, [isProduction]);
-
-  useEffect(() => {
-    if (!isProduction || typeof window === "undefined") return;
-    if (isLocalHostname(window.location.hostname)) return;
-    if (!initializedRef.current || typeof window.gtag !== "function") return;
-
-    const query = new URLSearchParams(searchParams?.toString());
-    query.delete("_gl");
-    const queryString = query.toString();
-    const fullPath = queryString ? `${pathname}?${queryString}` : pathname;
-    if (lastTrackedPathRef.current === fullPath) return;
-    lastTrackedPathRef.current = fullPath;
-
-    window.gtag("event", "page_view", {
-      page_path: fullPath,
-      page_location: window.location.href,
-      page_title: document.title,
-      project_name: GA_PROJECT_NAME,
-      cognitive_layer: GA_COGNITIVE_LAYER,
-    });
-  }, [pathname, searchParams, isProduction]);
-
-  return null;
+function pageFields() {
+  const url = protectSearchLocation();
+  const referrer = document.referrer ? new URL(document.referrer) : null;
+  return {
+    page_path: url.pathname,
+    page_location: url.origin + url.pathname,
+    page_referrer: referrer && ["http:", "https:"].includes(referrer.protocol)
+      ? referrer.origin + (referrer.origin === url.origin ? referrer.pathname : "/")
+      : "",
+  };
 }
 
 export default function PostSomaAnalytics() {
-  return (
-    <Suspense fallback={null}>
-      <AnalyticsTracker />
-    </Suspense>
-  );
+  const pathname = usePathname();
+  const lastGaPath = useRef("");
+  const lastUmamiPath = useRef("");
+
+  useEffect(() => {
+    if (!analyticsEnabled || isLocalHostname(window.location.hostname)) return;
+
+    // External SDKs must only see the protected URL, including on first load.
+    const page = pageFields();
+    const gaIds = [...new Set([GA_ROLLUP_ID, GA_PROJECT_ID].filter(isValidGaId))];
+    if (gaIds.length > 0 && !document.getElementById(gaScriptId)) {
+      window.dataLayer ??= [];
+      window.gtag ??= function gtag() {
+        // The Google tag consumes its own arguments-array format.
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer?.push(arguments);
+      };
+      window.gtag("set", "linker", { domains: CROSS_DOMAIN_LIST });
+      window.gtag("js", new Date());
+      window.gtag("set", {
+        ...page,
+        project_name: GA_PROJECT_NAME,
+        cognitive_layer: GA_COGNITIVE_LAYER,
+      });
+      for (const id of gaIds) window.gtag("config", id, { send_page_view: false });
+
+      // The linker reads the landing URL before the client ID is available.
+      const incomingLinker = new URLSearchParams(window.location.search).get("_gl");
+      if (incomingLinker !== null) {
+        window.gtag("get", gaIds[0], "client_id", (clientId: unknown) => {
+          const url = new URL(window.location.href);
+          if (!clientId || url.searchParams.get("_gl") !== incomingLinker) return;
+          url.searchParams.delete("_gl");
+          window.history.replaceState(null, "", url);
+        });
+      }
+
+      const script = document.createElement("script");
+      script.id = gaScriptId;
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaIds[0])}`;
+      document.head.appendChild(script);
+    }
+
+    if (lastGaPath.current !== page.page_path && window.gtag) {
+      lastGaPath.current = page.page_path;
+      window.gtag("set", page);
+      window.gtag("event", "page_view", { ...page, page_title: document.title });
+    }
+
+    if (!UMAMI_WEBSITE_ID || !UMAMI_SCRIPT_URL) return;
+    function trackUmami() {
+      if (!window.umami) return;
+      const current = pageFields();
+      if (lastUmamiPath.current === current.page_path) return;
+      lastUmamiPath.current = current.page_path;
+      window.umami.track((payload) => ({
+        ...payload,
+        url: current.page_path,
+        referrer: current.page_referrer,
+      }));
+    }
+
+    let script = document.getElementById(umamiScriptId) as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement("script");
+      script.id = umamiScriptId;
+      script.defer = true;
+      script.src = UMAMI_SCRIPT_URL;
+      script.dataset.websiteId = UMAMI_WEBSITE_ID;
+      script.dataset.autoTrack = "false";
+      script.dataset.excludeSearch = "true";
+      script.dataset.excludeHash = "true";
+      document.head.appendChild(script);
+    }
+    script.addEventListener("load", trackUmami);
+    trackUmami();
+    return () => script.removeEventListener("load", trackUmami);
+  }, [pathname]);
+
+  return null;
 }

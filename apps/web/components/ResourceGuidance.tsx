@@ -1,6 +1,6 @@
-import Link from "next/link";
+import Link from "@/components/LocalizedLink";
 import { useLocale } from "@/lib/locale-context";
-import { resourceDatabase } from "@/lib/resource-search";
+import intents from "@/data/search/intents.json";
 import type { ResourceMatch } from "@/lib/resource-search/types";
 
 export default function ResourceGuidance({ item }: { item: ResourceMatch }) {
@@ -14,7 +14,7 @@ export default function ResourceGuidance({ item }: { item: ResourceMatch }) {
         file_hash: "File hash", aircraft: "Aircraft or flight identifier", vessel: "Vessel name or identifier",
         radio_signal: "Frequency or signal clue" };
   const inputs = r.capability?.accepted_inputs.map(id =>
-    resourceDatabase.intents.find(intent => intent.id === id)?.label[locale] ?? extraInputs[id] ?? id
+    intents.find(intent => intent.id === id)?.label[locale] ?? extraInputs[id] ?? id
   ).join(" · ");
   let firstStep = r.guide?.start[locale];
   if (!firstStep && r.capability) {

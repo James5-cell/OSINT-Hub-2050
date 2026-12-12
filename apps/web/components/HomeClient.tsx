@@ -1,16 +1,19 @@
 "use client";
 import { Suspense, useCallback, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { localizedHref } from "@/lib/routes";
 import dynamic from "next/dynamic";
 import IndexView from "@/components/IndexView";
 import ToolDetailPanel from "@/components/ToolDetailPanel";
 import SearchParamsSync from "@/components/SearchParamsSync";
+import { useLocale } from "@/lib/locale-context";
 import type { Tool } from "@/lib/types";
 
 const CategoryView = dynamic(() => import("@/components/CategoryView"));
 
 export default function HomeClient() {
   const router = useRouter();
+  const { locale } = useLocale();
   const [paramsString, setParamsString] = useState("");
   const [tool, setTool] = useState<Tool | null>(null);
   const handleSync = useCallback((next: string) => {
@@ -31,7 +34,7 @@ export default function HomeClient() {
         <CategoryView
           mode="target"
           categoryId={category}
-          onBack={() => router.push("/")}
+          onBack={() => router.push(localizedHref("/", locale))}
           onDetails={setTool}
         />
       ) : (

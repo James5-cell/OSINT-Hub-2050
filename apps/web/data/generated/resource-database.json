@@ -10589,7 +10589,9 @@
         "username",
         "handle",
         "账号",
-        "帳號"
+        "帳號",
+        "usernames",
+        "handles"
       ],
       "targets": [
         "username",
@@ -10625,7 +10627,11 @@
         "url",
         "web history",
         "网页历史",
-        "網頁歷史"
+        "網頁歷史",
+        "websites",
+        "domains",
+        "網站歷史",
+        "website history"
       ],
       "targets": [
         "domain"
@@ -10693,7 +10699,9 @@
         "email",
         "e-mail",
         "泄露",
-        "洩漏"
+        "洩漏",
+        "emails",
+        "e-mails"
       ],
       "targets": [
         "email"

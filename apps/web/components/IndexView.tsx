@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/LocalizedLink";
 import { ArrowRight } from "lucide-react";
 import { useLocale } from "@/lib/locale-context";
 import ResourceSearchBox from "./ResourceSearchBox";
@@ -48,7 +48,6 @@ export default function IndexView() {
       <section className="resource-paths" aria-labelledby="explore-heading">
         <div className="resource-paths-heading">
           <h2 id="explore-heading">{zh ? "繼續探索" : "Explore further"}</h2>
-          <p>{zh ? "選擇適合你的下一步。" : "Choose the next step that suits you."}</p>
         </div>
         <div>
           {paths.map((path) => (
