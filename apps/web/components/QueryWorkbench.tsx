@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { useLocale } from "@/lib/locale-context";
 import { buildQueryTemplates, queryDomain } from "@/lib/query-templates.mjs";
+import { LearningFeedback } from "./LearningReferences";
 
 export default function QueryWorkbench({ intent = "person" }: { intent?: string }) {
   const { locale } = useLocale();
@@ -59,9 +60,13 @@ export default function QueryWorkbench({ intent = "person" }: { intent?: string 
           </div>
         ))}
       </div>}
-      <a className="resource-text-link mt-2" href="https://support.google.com/websearch/answer/2466433" target="_blank" rel="noopener noreferrer">
-        {zh ? "Google 查詢語法" : "Google query syntax"}
-      </a>
+      <LearningFeedback
+        check={{
+          en: "Open a promising result and compare the name, source and date on that page. If a narrow query returns very little, try changing one condition at a time or use the publisher’s own index.",
+          "zh-TW": "打開相關結果，在頁面上核對名稱、資料來源和日期。結果太少時，一次調整一個搜尋條件，或改用發布機構的資料索引。",
+        }}
+        sources={["googleSearch", "googleOperators", "googleSite"]}
+      />
       <p role="status" className="resource-small">{status}</p>
     </details>
   );

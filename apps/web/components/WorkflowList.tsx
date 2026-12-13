@@ -23,7 +23,7 @@ export default function WorkflowList({ workflows, onToolSearch }: {
             </Link>
             <p className="workflow-subtitle">{workflow.subtitle}</p>
             <p className="resource-muted mt-3">{workflow.summary}</p>
-            <div className="workflow-meta" aria-label={locale === "zh-TW" ? "流程資訊" : "Workflow information"}>
+            <div className="workflow-meta" role="group" aria-label={locale === "zh-TW" ? "流程資訊" : "Workflow information"}>
               <span>{dict.labels.difficulty[workflow.difficulty] ?? workflow.difficulty}</span>
               <span>{workflow.estimated_time}</span>
               <span>{t(dict.workflow.stepsCount, { n: workflow.stepCount })}</span>

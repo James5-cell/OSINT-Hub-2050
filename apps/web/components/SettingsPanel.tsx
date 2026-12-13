@@ -1,9 +1,8 @@
 "use client";
-import { useRef } from "react";
-import { useDialogFocus } from "@/lib/use-dialog-focus";
 import { X } from "lucide-react";
 import { useLocale } from "@/lib/locale-context";
 import { THEME_OPTIONS, useTheme } from "@/lib/theme-context";
+import SideDialog from "./SideDialog";
 export default function SettingsPanel({
   open,
   onClose,
@@ -14,53 +13,31 @@ export default function SettingsPanel({
   const { locale, setLocale, settings, updateSettings } = useLocale();
   const { preference, setTheme } = useTheme();
   const zh = locale === "zh-TW";
-  const panel = useRef<HTMLDivElement>(null);
-  useDialogFocus(open, panel, onClose);
-  if (!open) return null;
   return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end"
-      style={{ background: "rgba(0,0,0,.55)" }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div
-        ref={panel}
-        tabIndex={-1}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="settings-heading"
-        className="w-full max-w-sm h-full p-6 overflow-y-auto"
-        style={{
-          background: "var(--panel)",
-          color: "var(--text)",
-          borderLeft: "1px solid var(--border)",
-        }}
-      >
+    <SideDialog open={open} onClose={onClose} labelledBy="settings-heading" className="settings-panel">
+      <div className="site-dialog-scroll p-6">
         <div className="flex items-center justify-between mb-5">
           <h2 id="settings-heading" className="text-2xl">
             {zh ? "設定" : "Settings"}
           </h2>
           <button
             className="settings-close"
+            type="button"
             aria-label={zh ? "關閉設定" : "Close settings"}
             onClick={onClose}
           >
-            <X size={20} />
+            <X size={20} aria-hidden="true" />
           </button>
         </div>
         <fieldset className="settings-section">
           <legend >{zh ? "外觀" : "Appearance"}</legend>
           <div className="settings-options settings-appearance">
             {THEME_OPTIONS.map((t) => (
-              <button
-                key={t}
-                aria-pressed={preference === t}
-                onClick={() => setTheme(t)}
-              >
-                {t === "system" ? (zh ? "跟隨系統" : "System") : t === "dark" ? (zh ? "深色" : "Dark") : (zh ? "淺色" : "Light")}
-              </button>
+              <label className="settings-option" key={t}>
+                <input className="sr-only" type="radio" name="appearance" value={t} checked={preference === t}
+                  onChange={() => setTheme(t)} />
+                <span>{t === "system" ? (zh ? "跟隨系統" : "System") : t === "dark" ? (zh ? "深色" : "Dark") : (zh ? "淺色" : "Light")}</span>
+              </label>
             ))}
           </div>
         </fieldset>
@@ -70,6 +47,8 @@ export default function SettingsPanel({
             {(["en", "zh-TW"] as const).map((l) => (
               <button
                 key={l}
+                type="button"
+                lang={l}
                 aria-pressed={locale === l}
                 onClick={() => setLocale(l)}
               >
@@ -79,30 +58,24 @@ export default function SettingsPanel({
           </div>
         </fieldset>
         <div className="settings-section">
-        <label className="settings-check">
-          <input
-            type="checkbox"
-            checked={settings.showMascot}
-            onChange={(e) => updateSettings({ showMascot: e.target.checked })}
-          />
-          <span>{zh ? "顯示桌寵" : "Show mascot"}</span>
-        </label>
-        <label className="settings-check">
-          <input
-            type="checkbox"
-            checked={settings.showFullEthicalGuidance}
-            onChange={(e) =>
-              updateSettings({ showFullEthicalGuidance: e.target.checked })
-            }
-          />
-          <span>
-            {zh
-              ? "在工具介紹中顯示完整使用注意事項"
-              : "Show full usage guidance in resource details"}
-          </span>
-        </label>
+          <label className="settings-check">
+            <input
+              type="checkbox"
+              checked={settings.showMascot}
+              onChange={(e) => updateSettings({ showMascot: e.target.checked })}
+            />
+            <span>{zh ? "顯示桌寵" : "Show mascot"}</span>
+          </label>
+          <label className="settings-check">
+            <input
+              type="checkbox"
+              checked={settings.showFullEthicalGuidance}
+              onChange={(e) => updateSettings({ showFullEthicalGuidance: e.target.checked })}
+            />
+            <span>{zh ? "在工具介紹中顯示完整使用注意事項" : "Show full usage guidance in resource details"}</span>
+          </label>
         </div>
       </div>
-    </div>
+    </SideDialog>
   );
 }

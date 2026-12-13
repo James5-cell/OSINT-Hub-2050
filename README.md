@@ -1,20 +1,19 @@
 # OSINT Hub
 
-An OSINT learning and resource navigation site for people who do not know
-which public sources to use. Enter everyday keywords, choose a research goal,
-and find suitable websites with practical first steps and coverage notes.
-
-The site recommends resources. It does not search for actual records about
-an entered person or company, or produce investigative conclusions.
+Start with a name, company, website or another clue. OSINT Hub helps you
+choose a public source and shows you what to search and how to read the
+results. Open the recommended source to look up its records.
 
 ## Product experience
 
 - **Find resources**: company, person, username, website, image, email, IP,
   location, document, blockchain, phone, news, video and academic keywords, in English and Chinese.
-- **Learn OSINT**: short verification lessons and a company research example.
+- **Learn the basics**: digital footprints, search terms, source selection
+  and original records, with examples you can use when you need them.
 - **Resource directory**: browse tools by region, free or open-source access,
   and suitability for beginners.
-- **Further reading**: existing investigation playbooks remain available.
+- **Optional practice**: evidence exercises, guided tasks, research notes
+  and detailed workflows.
 
 ## Local development
 
@@ -150,10 +149,10 @@ validation and index generation are the supported workflow.
 
 ## Learning and research notes
 
-The learning page contains six short principles and four interactive judgement
-exercises, linked to existing bilingual workflows. The query builder generates
-Google-specific phrase, domain and PDF queries; a query is sent to Google only
-when the user opens the external search link.
+The learning page introduces six research stages and four evidence exercises
+linked to the guided tasks and bilingual workflows. The query builder generates
+Google-specific phrase, domain and PDF queries. A query is sent to Google when
+the user opens the external search link.
 
 The research note saves its fields in browser storage and exports Markdown.
 Edits to distinct fields are retained across tabs. A conflicting edit can be
@@ -169,13 +168,16 @@ check dates are stored separately in usage guides.
 
 ## Practical task paths
 
-`/tasks` connects ten everyday questions to starting sources, alternatives,
-no-result strategies, four research steps and the local research note.
-Company, public professional-profile and image examples contain explicitly
-fictional evidence-comparison exercises; the news example teaches source
-independence. Step completion is session progress, not automatic verification.
-Task references live in `apps/web/data/search/tasks.json`; each referenced
-resource must exist in the generated eligible catalogue.
+`/tasks` connects ten questions to sources, fictional materials and six
+research stages. The first investigation compares a dated photo publication
+with a repost. The follow-up investigates a correction to a public notice.
+Each task saves its evidence entries and conclusion separately in browser
+storage. Reviewing a draft includes selecting the evidence that supports it.
+The Markdown report includes the learner's conclusion, citations and source
+links. A step checkmark records the learner's progress.
+
+Task references live in `apps/web/data/search/tasks.json`. Each resource must
+exist in the generated eligible catalogue.
 
 ## Local validation and maintenance report
 

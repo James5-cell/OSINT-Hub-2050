@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { downloadText } from "@/lib/download-text";
+import { readLocalDraft, writeLocalDraft } from "@/lib/local-draft";
 import { useLocale } from "@/lib/locale-context";
 
 const key="osint-evidence-note-v1";
@@ -18,7 +20,7 @@ const fields = [
 type Field = (typeof fields)[number][0];
 type Note = Record<Field, string>;
 type FieldRecord = { value: string; alternate?: string };
-type Draft = { note: Note; alternates: Partial<Note>; unreadable: string | null };
+type Draft = { note: Note; alternates: Partial<Note>; recovery: Record<string, string[]> };
 const empty: Note = { question: "", source: "", accessed: "", observation: "", limits: "", conclusion: "", next: "" };
 
 const fieldKey = (field: Field) => `${key}:field:${field}`;
@@ -35,43 +37,36 @@ function readLegacy() {
   }
 }
 
-function readField(field: Field, legacy: Partial<Note> | null): FieldRecord {
+function readField(field: Field, legacy: Partial<Note> | null) {
   const value = legacy?.[field];
-  const raw = localStorage.getItem(fieldKey(field));
-  if (raw) {
-    const saved = JSON.parse(raw) as Partial<FieldRecord>;
-    if (typeof saved.value === "string") return { value: saved.value, alternate: saved.alternate };
-  }
-  return { value: typeof value === "string" ? value : "" };
+  const fallback: FieldRecord = { value: typeof value === "string" ? value : "" };
+  return readLocalDraft(fieldKey(field), fallback, (raw) => {
+    const saved = JSON.parse(raw) as Partial<FieldRecord> | null;
+    if (typeof saved?.value !== "string") throw new Error("Invalid research note field");
+    return { value: saved.value, alternate: typeof saved.alternate === "string" ? saved.alternate : undefined };
+  });
 }
 
 function readDraft(): Draft {
   const { data, unreadable } = readLegacy();
   const note = { ...empty };
   const alternates: Partial<Note> = {};
+  const recovery: Draft["recovery"] = unreadable === null ? {} : { legacy: [unreadable] };
   for (const [field] of fields) {
     const result = readField(field, data);
-    note[field] = result.value;
-    if (typeof result.alternate === "string") alternates[field] = result.alternate;
+    note[field] = result.data.value;
+    if (result.data.alternate !== undefined) alternates[field] = result.data.alternate;
+    if (result.recovery.length) recovery[field] = result.recovery;
   }
-  return { note, alternates, unreadable };
+  return { note, alternates, recovery };
 }
 
-function downloadText(content: string, filename: string, type: string) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-export default function EvidenceNotebook({ suggestedQuestion }: { suggestedQuestion?: string }) {
+export default function EvidenceNotebook() {
   const { locale } = useLocale();
   const zh = locale === "zh-TW";
   const [note, setNote] = useState(empty);
   const [alternates, setAlternates] = useState<Partial<Note>>({});
-  const [unreadable, setUnreadable] = useState<string | null>(null);
+  const [recovery, setRecovery] = useState<Draft["recovery"]>({});
   const [ready, setReady] = useState(false);
   const [storageFailed, setStorageFailed] = useState(false);
   const [status, setStatus] = useState("");
@@ -91,7 +86,7 @@ export default function EvidenceNotebook({ suggestedQuestion }: { suggestedQuest
       current.current = draft.note;
       setNote(draft.note);
       setAlternates(draft.alternates);
-      setUnreadable(draft.unreadable);
+      setRecovery(draft.recovery);
       setStorageFailed(unsaved.current.size > 0);
     } catch {
       setStorageFailed(true);
@@ -116,12 +111,13 @@ export default function EvidenceNotebook({ suggestedQuestion }: { suggestedQuest
     setNote(current.current);
 
     function save() {
-      const stored = readField(field, readLegacy().data);
+      const draft = readField(field, readLegacy().data);
+      const stored = draft.data;
       const differs = stored.value !== expected && stored.value !== value;
       // Independent fields never replace one another. Keep an alternate when a
       // different tab has saved the same field since it was displayed here.
       const alternate = swap || differs ? stored.value : stored.alternate;
-      localStorage.setItem(fieldKey(field), JSON.stringify({ value, alternate }));
+      writeLocalDraft(fieldKey(field), { value, alternate }, draft);
     }
 
     async function persist() {
@@ -143,34 +139,27 @@ export default function EvidenceNotebook({ suggestedQuestion }: { suggestedQuest
     .map(([id, chinese, english]) => `## ${zh ? chinese : english}\n${note[id] || "—"}`).join("\n\n");
 
   return (
-    <section className="resource-example mt-8" id="research-note">
+    <section className="resource-example mt-8" id="research-note" data-learning-group>
       <h2 className="text-2xl">{zh ? "留下一份可以複查的記錄" : "Keep a note others can check"}</h2>
       <p className="resource-muted mt-3">
         {zh ? "草稿儲存在這個瀏覽器。可匯出 Markdown，保留來源、觀察與未知。" : "Drafts save in this browser. Export Markdown to keep sources, observations and unknowns together."}
       </p>
-      {suggestedQuestion && (
-        <button className="resource-secondary mt-4" disabled={!ready} onClick={() => {
-          edit("question", suggestedQuestion);
-          setStatus(zh ? "已更新問題。請檢查現有證據是否適用。" : "Question updated. Check that the existing evidence still applies.");
-        }}>
-          {zh ? "套用這個查證問題" : "Use this task as the question"}
-        </button>
-      )}
-      {unreadable !== null && (
+      {Object.keys(recovery).length > 0 && (
         <div className="resource-feedback mt-4">
-          <p role="status">{zh ? "舊草稿無法讀取。你可以下載原始檔以便復原。" : "The previous draft could not be opened. Download the original for recovery."}</p>
-          <button className="resource-text-link" onClick={() => downloadText(unreadable, "osint-research-note-recovery.txt", "text/plain;charset=utf-8")}>
-            {zh ? "下載舊草稿" : "Download previous draft"}
+          <p role="status">{zh ? "部分草稿欄位需要復原。可下載原始資料並繼續編輯。" : "Some draft fields need recovery. Download the original data and continue editing."}</p>
+          <button className="resource-text-link" onClick={() =>
+            downloadText(JSON.stringify(recovery, null, 2), "osint-research-note-recovery.json", "application/json;charset=utf-8")}>
+            {zh ? "下載復原資料" : "Download recovery data"}
           </button>
         </div>
       )}
-      <details className="mt-4">
+      <details data-learning-detail className="mt-4">
         <summary>{zh ? "打開查證記錄" : "Open research note"}</summary>
         <div className="resource-form-grid mt-4">
           {fields.map(([id, chinese, english]) => (
             <div key={id}>
               <label htmlFor={`note-${id}`}>{zh ? chinese : english}</label>
-              <textarea id={`note-${id}`} rows={id === "conclusion" || id === "observation" ? 4 : 2}
+              <textarea id={`note-${id}`} name={id} autoComplete="off" rows={id === "conclusion" || id === "observation" ? 4 : 2}
                 value={note[id]} disabled={!ready} onChange={(event) => edit(id, event.target.value)} />
               {alternates[id] !== undefined && alternates[id] !== note[id] && (
                 <details className="resource-note-alternate">

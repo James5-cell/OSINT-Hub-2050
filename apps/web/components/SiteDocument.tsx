@@ -9,7 +9,13 @@ import type { Locale } from "@/lib/i18n";
 import JsonLd from "@/components/JsonLd";
 import PostSomaAnalytics from "@/components/analytics/PostSomaAnalytics";
 
-export default function SiteDocument({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+const FALLBACK_LANGUAGE_SCRIPT = `if (location.pathname.split('/')[1] === 'zh-tw') document.documentElement.lang = 'zh-TW';`;
+
+export default function SiteDocument({ locale, children, localizeFallback }: {
+  locale: Locale;
+  children: React.ReactNode;
+  localizeFallback?: boolean;
+}) {
   const schema = [
     {
       "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`,
@@ -39,6 +45,7 @@ export default function SiteDocument({ locale, children }: { locale: Locale; chi
       {/* eslint-disable-next-line @next/next/no-head-element -- Shared root document head for the pre-paint theme and text alternates. */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {localizeFallback && <script dangerouslySetInnerHTML={{ __html: FALLBACK_LANGUAGE_SCRIPT }} />}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs Full Reference" />
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -46,7 +53,7 @@ export default function SiteDocument({ locale, children }: { locale: Locale; chi
       </head>
       <body className="flex flex-col min-h-screen">
         <ThemeProvider>
-          <LocaleProvider locale={locale}>
+          <LocaleProvider locale={locale} localizeFallback={localizeFallback}>
             <SiteHeader />
             <div id="main-content" tabIndex={-1} className="flex flex-col flex-1">{children}</div>
             <SiteFooter />

@@ -1,7 +1,5 @@
 "use client";
 
-import { useRef } from "react";
-import { useDialogFocus } from "@/lib/use-dialog-focus";
 import {
   X,
   ExternalLink,
@@ -12,6 +10,7 @@ import {
 } from "lucide-react";
 import type { Tool } from "@/lib/types";
 import { useLocale } from "@/lib/locale-context";
+import SideDialog from "./SideDialog";
 
 function ReviewBadge({ status }: { status: string }) {
   const { dict } = useLocale();
@@ -63,35 +62,10 @@ interface ToolDetailPanelProps {
 export default function ToolDetailPanel({ tool, onClose, children }: ToolDetailPanelProps) {
   const { locale, dict, settings } = useLocale();
   const showFullEthics = settings.showFullEthicalGuidance;
-  const panel = useRef<HTMLDivElement>(null);
-  useDialogFocus(Boolean(tool), panel, onClose);
-
   if (!tool) return null;
 
   return (
-    <>
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 z-50 animate-fade-in"
-        style={{ background: "rgba(7,9,12,0.8)" }}
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      {/* Panel */}
-      <div
-        ref={panel}
-        tabIndex={-1}
-        role="dialog"
-        aria-modal="true"
-        aria-label={`${tool.name} — ${dict.search.viewDetails}`}
-        className="resource-detail-panel fixed right-0 top-0 bottom-0 z-50 flex flex-col w-full max-w-lg animate-panel-in overflow-hidden"
-        style={{
-          background: "var(--panel)",
-          borderLeft: "1px solid var(--border)",
-          boxShadow: "-4px 0 32px rgba(0,0,0,0.6)",
-        }}
-      >
+    <SideDialog open onClose={onClose} labelledBy="resource-detail-title" className="resource-detail-panel">
         {/* Header */}
         <div
           className="flex items-start justify-between p-6 border-b shrink-0"
@@ -112,7 +86,7 @@ export default function ToolDetailPanel({ tool, onClose, children }: ToolDetailP
                 {tool.source_section}
               </p>
             )}
-            <h2 className="text-xl font-semibold" style={{ color: "var(--text)" }}>
+            <h2 className="text-xl font-semibold" id="resource-detail-title">
               {tool.name}
             </h2>
           </div>
@@ -120,17 +94,14 @@ export default function ToolDetailPanel({ tool, onClose, children }: ToolDetailP
             type="button"
             aria-label={dict.common.closePanel}
             onClick={onClose}
-            className="rounded min-w-11 min-h-11 flex items-center justify-center transition-colors shrink-0"
-            style={{ color: "var(--muted)" }}
-            onMouseOver={(e) => (e.currentTarget.style.color = "var(--text)")}
-            onMouseOut={(e) => (e.currentTarget.style.color = "var(--muted)")}
+            className="settings-close shrink-0"
           >
             <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         {/* Scrollable body */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="site-dialog-scroll p-6 space-y-6">
 
           {/* Ethical warning */}
           {tool.ethical_flag && (
@@ -366,12 +337,9 @@ export default function ToolDetailPanel({ tool, onClose, children }: ToolDetailP
               href={tool.source_permalink}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs underline transition-colors"
-              style={{ color: "var(--faint)" }}
-              onMouseOver={(e) => (e.currentTarget.style.color = "var(--muted)")}
-              onMouseOut={(e) => (e.currentTarget.style.color = "var(--faint)")}
+              className="resource-text-link text-xs"
             >
-              {locale === "zh-TW" ? dict.tool.originalSource : dict.tool.originalSource} ↗
+              {dict.tool.originalSource}<ExternalLink size={12} aria-hidden="true" />
             </a>
           )}
         </div>
@@ -386,29 +354,12 @@ export default function ToolDetailPanel({ tool, onClose, children }: ToolDetailP
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${dict.tool.openTool} — ${tool.name}`}
-            className="flex w-full items-center justify-center gap-2 rounded py-2.5 text-sm font-medium transition-all"
-            style={{
-              fontFamily: "var(--font-mono)",
-              background: "var(--accent-faint)",
-              color: "var(--accent)",
-              border: "1px solid rgba(125,211,252,0.2)",
-            }}
-            onMouseOver={(e) => {
-              const el = e.currentTarget as HTMLAnchorElement;
-              el.style.background = "rgba(125,211,252,0.1)";
-              el.style.borderColor = "var(--accent-dim)";
-            }}
-            onMouseOut={(e) => {
-              const el = e.currentTarget as HTMLAnchorElement;
-              el.style.background = "var(--accent-faint)";
-              el.style.borderColor = "rgba(125,211,252,0.2)";
-            }}
+            className="resource-primary w-full"
           >
             {dict.tool.openTool}
             <ExternalLink size={13} aria-hidden="true" />
           </a>
         </div>
-      </div>
-    </>
+    </SideDialog>
   );
 }

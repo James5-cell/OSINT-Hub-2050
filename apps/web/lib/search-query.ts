@@ -3,21 +3,31 @@ import intents from "@/data/search/intents.json";
 const localQueryParam = "lookup";
 const storagePrefix = "osint-hub-lookup:";
 const localQueries = new Map<string, string>();
-const publicQueries = new Set([
-  "website history",
-  "網站歷史",
-  ...intents.flatMap(({ id, label, aliases }) => [id, ...Object.values(label), ...aliases]),
-].map(normalize));
+const publicQueries = new Map([
+  ["website history", "website"],
+  ["網站歷史", "website"],
+  ...intents.flatMap(({ id, label, aliases }) =>
+    [id, ...Object.values(label), ...aliases].map((value) => [normalize(value), id] as const),
+  ),
+]);
 
 function normalize(value: string) {
   return value.normalize("NFKC").toLowerCase().trim();
+}
+
+export function isPublicSearchQuery(query: string) {
+  return publicQueries.has(normalize(query));
+}
+
+export function publicSearchIntent(query: string) {
+  return publicQueries.get(normalize(query));
 }
 
 export function setSearchQuery(params: URLSearchParams, query: string) {
   params.delete("q");
   params.delete(localQueryParam);
   if (!query) return;
-  if (publicQueries.has(normalize(query))) {
+  if (isPublicSearchQuery(query)) {
     params.set("q", query);
     return;
   }
@@ -49,7 +59,7 @@ export function protectSearchLocation() {
   if (queries.length === 0) return url;
   const [query] = queries;
   const acceptsQuery = /\/(?:search|directory)\/?$/.test(url.pathname);
-  if (acceptsQuery && queries.length === 1 && publicQueries.has(normalize(query))) return url;
+  if (acceptsQuery && queries.length === 1 && isPublicSearchQuery(query)) return url;
   url.searchParams.delete("q");
   if (acceptsQuery) setSearchQuery(url.searchParams, query);
   window.history.replaceState(null, "", url);

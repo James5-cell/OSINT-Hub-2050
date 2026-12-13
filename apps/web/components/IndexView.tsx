@@ -10,44 +10,41 @@ export default function IndexView() {
   const zh = locale === "zh-TW";
   const paths = [
     {
-      href: "/learn",
-      title: zh ? "認識公開資訊查證" : "Learn the basics",
-      description: zh ? "了解如何選擇來源、比較線索和記錄證據。" : "Learn how to choose sources, compare clues and record evidence.",
+      href: "/learn#digital-footprint",
+      title: zh ? "數位足跡" : "Digital footprints",
+      description: zh ? "從公開人員頁、貼文和署名文章認識線索。" : "Recognise clues in staff pages, public posts and bylines.",
     },
     {
-      href: "/tasks",
-      title: zh ? "跟著任務練習" : "Work through a task",
-      description: zh ? "從公司登記、舊照片等常見問題開始。" : "Practise with common questions, from company records to old images.",
+      href: "/learn#search-terms",
+      title: zh ? "怎麼下搜尋詞" : "What to type in a search",
+      description: zh ? "用姓名或公司名起手，再用其他線索縮小範圍。" : "Start with a name and add a clue to narrow the results.",
     },
     {
-      href: "/directory",
-      title: zh ? "瀏覽工具目錄" : "Browse the directory",
-      description: zh ? "搜尋工具名稱，或依費用和使用條件篩選。" : "Search by name or filter resources by access and experience.",
+      href: "/learn#search-sources",
+      title: zh ? "怎麼選查詢來源" : "Where to look",
+      description: zh ? "知道何時用搜尋引擎，何時直接查官方資料庫。" : "Know when to use a search engine or go straight to an official register.",
     },
   ];
   return (
     <div className="resource-home mx-auto w-full max-w-5xl px-5">
-      <section className="resource-hero">
-        <h1>{zh ? "從公開資訊開始查證。" : "Find the right place to start your research."}</h1>
+      <section className="resource-hero" aria-labelledby="find-resources-heading">
+        <h1 id="find-resources-heading">{zh ? "你想查什麼？" : "What do you want to look up?"}</h1>
         <p className="resource-lead">
           {zh
-            ? "輸入想查證的對象，找到合適的公開資源，了解如何開始。"
-            : "Find public sources for your question, understand what they offer and learn how to use them."}
+            ? "輸入姓名、公司名稱或網址，找到可以查的公開來源和做法。"
+            : "Enter a person’s name, company name or website to find public sources and see how to use them."}
         </p>
         <ResourceSearchBox />
         <div className="resource-popular">
           <span>{zh ? "或從這裡開始" : "Or start with"}</span>
           <KeywordChips />
         </div>
-        <p className="resource-small">
-          {zh
-            ? "本站推薦資源，不會替你搜尋個人或公司的實際資料。"
-            : "This site recommends resources; it does not look up people or companies for you."}
-        </p>
       </section>
       <section className="resource-paths" aria-labelledby="explore-heading">
         <div className="resource-paths-heading">
-          <h2 id="explore-heading">{zh ? "繼續探索" : "Explore further"}</h2>
+          <h2 id="explore-heading">
+            <Link href="/learn">{zh ? "OSINT 入門" : "OSINT basics"}</Link>
+          </h2>
         </div>
         <div>
           {paths.map((path) => (

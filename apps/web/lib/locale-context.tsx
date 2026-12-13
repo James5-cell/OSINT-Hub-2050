@@ -44,8 +44,22 @@ const Ctx = createContext<LocaleCtx>({
 });
 
 /* ── Provider ────────────────────────────────────────────────── */
-export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function LocaleProvider({ locale: routeLocale, children, localizeFallback = false }: {
+  locale: Locale;
+  children: ReactNode;
+  localizeFallback?: boolean;
+}) {
+  const [fallbackLocale, setFallbackLocale] = useState<Locale>(routeLocale);
   const [settings, setSettingsState] = useState<AppSettings>(DEFAULT_SETTINGS);
+  const locale = localizeFallback ? fallbackLocale : routeLocale;
+
+  useEffect(() => {
+    if (!localizeFallback) return;
+    const locale = window.location.pathname.split("/")[1] === "zh-tw" ? "zh-TW" : "en";
+    document.documentElement.lang = locale;
+    document.title = locale === "zh-TW" ? "找不到這個頁面 — OSINT Hub" : "Page not found — OSINT Hub";
+    setFallbackLocale(locale);
+  }, [localizeFallback]);
 
   useEffect(() => {
     try {

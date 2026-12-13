@@ -11,8 +11,8 @@ export default function AboutContent() {
       </h1>
       <p className="resource-lead">
         {zh
-          ? "幫助不熟悉 OSINT 的人理解公開資訊查證，並用簡單關鍵詞找到合適的網站和工具。"
-          : "Helping people new to OSINT understand public-information research and find useful websites and tools with everyday keywords."}
+          ? "從手上的姓名、公司名稱或其他線索出發，找適合的公開來源。入門說明會教你怎麼下搜尋詞、辨認數位足跡和閱讀查到的資料。"
+          : "Start with a person’s name, a company name or another clue and find a public source to consult. Learn how to choose search terms, recognise digital footprints and read the records you find."}
       </p>
       <section className="mt-8">
         <h2 className="text-xl mb-3">

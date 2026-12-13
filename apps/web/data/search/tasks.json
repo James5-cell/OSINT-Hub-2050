@@ -25,38 +25,58 @@
           "zh-TW": "限定問題"
         },
         "text": {
-          "en": "Write one checkable question and record the clues you already have.",
-          "zh-TW": "寫下一個可以核對的問題，記錄目前已有線索。"
+          "en": "Ask whether one legal entity is registered in the claimed jurisdiction, using its name and number.",
+          "zh-TW": "以公司名稱與編號，查明同一法律主體是否在聲稱地區登記。"
         }
       },
       {
         "title": {
-          "en": "Collect from a suitable source",
-          "zh-TW": "選擇來源並收集"
+          "en": "Identify the sources",
+          "zh-TW": "識別來源"
         },
         "text": {
-          "en": "Use the registry for the registration jurisdiction; compare number, name, status and filing date.",
-          "zh-TW": "選擇登記地區的登記庫，比較編號、名稱、狀態與申報日期。"
+          "en": "Identify the official registry for that jurisdiction and any original filing.",
+          "zh-TW": "找出該地區的官方登記庫與可取得的原始申報。"
         }
       },
       {
         "title": {
-          "en": "Compare and explain differences",
-          "zh-TW": "比較並解釋差異"
+          "en": "Collect material",
+          "zh-TW": "收集資料"
         },
         "text": {
-          "en": "Compare the official website or original filings against the registry identifier.",
-          "zh-TW": "將官網或原始申報資料的識別編號與登記記錄核對。"
+          "en": "Collect the record number, legal name, status, address and filing date.",
+          "zh-TW": "收集登記編號、法律名稱、狀態、地址與申報日期。"
         }
       },
       {
         "title": {
-          "en": "Write a bounded conclusion",
-          "zh-TW": "寫出有範圍的結論"
+          "en": "Organise and verify",
+          "zh-TW": "整理與核實"
         },
         "text": {
-          "en": "Link the evidence supporting your answer. Separate observations, hypotheses and unresolved questions.",
-          "zh-TW": "連結支持答案的證據，分開寫觀察、推測與尚未解決的問題。"
+          "en": "Match identifiers and explain any difference in name, status or date.",
+          "zh-TW": "核對識別碼，並解釋名稱、狀態或日期的差異。"
+        }
+      },
+      {
+        "title": {
+          "en": "Analyse the evidence",
+          "zh-TW": "分析證據"
+        },
+        "text": {
+          "en": "Weigh registration evidence separately from website claims about ownership or reputation.",
+          "zh-TW": "將登記證據與網站對擁有權或聲譽的說法分開衡量。"
+        }
+      },
+      {
+        "title": {
+          "en": "Present a bounded conclusion",
+          "zh-TW": "交付結論"
+        },
+        "text": {
+          "en": "State what the record supports and list unresolved links or missing records.",
+          "zh-TW": "說明登記記錄支持的內容，並列出尚未連結或缺失的資料。"
         }
       }
     ],
@@ -119,38 +139,58 @@
           "zh-TW": "限定問題"
         },
         "text": {
-          "en": "Write one checkable question and record the clues you already have.",
-          "zh-TW": "寫下一個可以核對的問題，記錄目前已有線索。"
+          "en": "Set the match criteria: name, employer, profession and relevant dates.",
+          "zh-TW": "設定比對條件：姓名、機構、職業與相關日期。"
         }
       },
       {
         "title": {
-          "en": "Collect from a suitable source",
-          "zh-TW": "選擇來源並收集"
+          "en": "Identify the sources",
+          "zh-TW": "識別來源"
         },
         "text": {
-          "en": "Find a candidate public professional profile; record its URL and stated employer.",
-          "zh-TW": "尋找候選公開職業檔案，記下網址與其聲稱的機構。"
+          "en": "Identify a candidate professional profile and any official institutional page.",
+          "zh-TW": "找出候選公開職業檔案與可取得的官方機構頁面。"
         }
       },
       {
         "title": {
-          "en": "Compare and explain differences",
-          "zh-TW": "比較並解釋差異"
+          "en": "Collect material",
+          "zh-TW": "收集資料"
         },
         "text": {
-          "en": "Compare an original institutional page and dates; explain any employer mismatch.",
-          "zh-TW": "比較原始機構頁面與日期，釐清單位不同的原因。"
+          "en": "Collect the profile URL, stated employer, dates and an independent institutional reference.",
+          "zh-TW": "收集檔案網址、聲稱機構、日期與一份獨立機構資料。"
         }
       },
       {
         "title": {
-          "en": "Write a bounded conclusion",
-          "zh-TW": "寫出有範圍的結論"
+          "en": "Organise and verify",
+          "zh-TW": "整理與核實"
         },
         "text": {
-          "en": "Link the evidence supporting your answer. Separate observations, hypotheses and unresolved questions.",
-          "zh-TW": "連結支持答案的證據，分開寫觀察、推測與尚未解決的問題。"
+          "en": "Compare name, role, dates and employer, and explain any gaps.",
+          "zh-TW": "比對姓名、職務、日期與機構，並解釋其中的缺口。"
+        }
+      },
+      {
+        "title": {
+          "en": "Analyse the evidence",
+          "zh-TW": "分析證據"
+        },
+        "text": {
+          "en": "Weigh independent institutional links against a shared name or copied profile text.",
+          "zh-TW": "衡量獨立機構連結，以及僅有同名或轉抄檔案的線索。"
+        }
+      },
+      {
+        "title": {
+          "en": "Present a bounded conclusion",
+          "zh-TW": "交付結論"
+        },
+        "text": {
+          "en": "State the supported match, any mismatch and the evidence still needed.",
+          "zh-TW": "說明已支持的對應關係、仍有的不符處與尚需的證據。"
         }
       }
     ],
@@ -214,38 +254,58 @@
           "zh-TW": "限定問題"
         },
         "text": {
-          "en": "Write one checkable question and record the clues you already have.",
-          "zh-TW": "寫下一個可以核對的問題，記錄目前已有線索。"
+          "en": "Ask whether the 2025-07-12 post shows a new photograph or an image already public before that date.",
+          "zh-TW": "查明 2025-07-12 貼文所用的是新照片，或是在此前已公開的圖片。"
         }
       },
       {
         "title": {
-          "en": "Collect from a suitable source",
-          "zh-TW": "選擇來源並收集"
+          "en": "Identify the sources",
+          "zh-TW": "識別來源"
         },
         "text": {
-          "en": "Search for matching copies; inspect the pages containing them, not just thumbnails.",
-          "zh-TW": "找相同副本並打開來源頁，不只看縮圖。"
+          "en": "Identify the post and search for earlier copies on pages with visible publication dates.",
+          "zh-TW": "找出該貼文，並搜尋附有明確發布日期的較早副本。"
         }
       },
       {
         "title": {
-          "en": "Compare and explain differences",
-          "zh-TW": "比較並解釋差異"
+          "en": "Collect material",
+          "zh-TW": "收集資料"
         },
         "text": {
-          "en": "Compare older copies with their publication context and independent event evidence.",
-          "zh-TW": "比較較早副本的發布背景與獨立事件資料。"
+          "en": "Open the 2019-04-13 Greenbank Gazette page and record its date, caption and image.",
+          "zh-TW": "打開 2019-04-13 青灣地方報頁面，記錄日期、圖說與影像。"
         }
       },
       {
         "title": {
-          "en": "Write a bounded conclusion",
-          "zh-TW": "寫出有範圍的結論"
+          "en": "Organise and verify",
+          "zh-TW": "整理與核實"
         },
         "text": {
-          "en": "Link the evidence supporting your answer. Separate observations, hypotheses and unresolved questions.",
-          "zh-TW": "連結支持答案的證據，分開寫觀察、推測與尚未解決的問題。"
+          "en": "Compare image details and captions, and verify both reuse dates.",
+          "zh-TW": "比對影像細節與圖說，核實兩次使用的日期。"
+        }
+      },
+      {
+        "title": {
+          "en": "Analyse the evidence",
+          "zh-TW": "分析證據"
+        },
+        "text": {
+          "en": "Weigh what the 2019 publication establishes about public availability and what remains unknown.",
+          "zh-TW": "衡量 2019 年刊出記錄可確認的公開時間，以及尚未查明的事項。"
+        }
+      },
+      {
+        "title": {
+          "en": "Present a bounded conclusion",
+          "zh-TW": "交付結論"
+        },
+        "text": {
+          "en": "Conclude that the image was public by 2019 at the latest and does not support the claimed same-day new photo.",
+          "zh-TW": "得出圖片最遲在 2019 年已公開，未支持貼文所稱當天新照片的結論。"
         }
       }
     ],
@@ -255,33 +315,33 @@
     },
     "exercise": {
       "title": {
-        "en": "Fictional: an old image with a new caption",
-        "zh-TW": "虛構：舊照片與新說明"
+        "en": "A reused riverbank cleanup photo",
+        "zh-TW": "重用的河岸清潔照片"
       },
       "evidence": [
         {
-          "en": "A dated original report shows the same scene in 2019.",
-          "zh-TW": "有日期的原始報導在 2019 年展示相同場景。"
+          "en": "On 2019-04-13, Greenbank Gazette / 青灣地方報 published a riverbank cleanup photograph on a dated page.",
+          "zh-TW": "2019-04-13，青灣地方報 / Greenbank Gazette 在附日期的頁面刊出一張河岸清潔照片。"
         },
         {
-          "en": "A 2025 post claims the image was captured at a new event.",
-          "zh-TW": "2025 年貼文聲稱圖片拍攝於一個新事件。"
+          "en": "On 2025-07-12, a post reused the same image and described it as a new photo taken that day.",
+          "zh-TW": "2025-07-12，一則貼文重用同一張圖，並稱它是當天拍攝的新照片。"
         }
       ],
       "choices": [
         {
-          "en": "The old report identifies the photographer and proves the new event never happened.",
-          "zh-TW": "舊報導證明攝影者身份，也證明新事件沒有發生。"
+          "en": "The 2019 page proves who took the photo and that no cleanup occurred in 2025.",
+          "zh-TW": "2019 年頁面可證明攝影者身份，也證明 2025 年沒有進行清潔活動。"
         },
         {
-          "en": "The earlier matching report contradicts the claimed capture date, but does not identify the creator or disprove the event.",
-          "zh-TW": "較早的匹配報導與聲稱拍攝日期矛盾，但不能確認作者或否定事件。"
+          "en": "The image was public by 2019 at the latest, so the 2025 post does not support a same-day new photo.",
+          "zh-TW": "圖片最遲在 2019 年已公開，因此 2025 年貼文未支持當天新照片的說法。"
         }
       ],
       "correct": 1,
       "feedback": {
-        "en": "Trace the original report and compare the actual image. The supported conclusion concerns this image’s context, not every claim about the event.",
-        "zh-TW": "追溯原報導並核對圖片；目前能支持的是這張圖片的背景判斷，不是對事件所有說法的判斷。"
+        "en": "Compare image details and dated pages. The evidence establishes prior publication and the photographer and original capture date remain separate questions.",
+        "zh-TW": "比對影像細節與有日期頁面，證據可確認較早公開；攝影者與原始拍攝日期仍是獨立問題。"
       }
     }
   },
@@ -310,38 +370,58 @@
           "zh-TW": "限定問題"
         },
         "text": {
-          "en": "Write one checkable question and record the clues you already have.",
-          "zh-TW": "寫下一個可以核對的問題，記錄目前已有線索。"
+          "en": "Pin down the exact wording, named source and date being checked.",
+          "zh-TW": "確定待核說法的原句、聲稱來源與日期。"
         }
       },
       {
         "title": {
-          "en": "Collect from a suitable source",
-          "zh-TW": "選擇來源並收集"
+          "en": "Identify the sources",
+          "zh-TW": "識別來源"
         },
         "text": {
-          "en": "Look for a relevant published check, then read its cited evidence.",
-          "zh-TW": "找相關查核，並閱讀其中引用的證據。"
+          "en": "Identify the claimed source, relevant fact checks and their linked originals.",
+          "zh-TW": "找出聲稱來源、相關查核與其中連結的原件。"
         }
       },
       {
         "title": {
-          "en": "Compare and explain differences",
-          "zh-TW": "比較並解釋差異"
+          "en": "Collect material",
+          "zh-TW": "收集資料"
         },
         "text": {
-          "en": "Trace original statements or documents; copied stories count as one source family.",
-          "zh-TW": "追溯原始聲明或文件；轉載同一材料只算一組來源。"
+          "en": "Collect the original statement, publication date and cited documents.",
+          "zh-TW": "收集原始聲明、發布日期與所引用的文件。"
         }
       },
       {
         "title": {
-          "en": "Write a bounded conclusion",
-          "zh-TW": "寫出有範圍的結論"
+          "en": "Organise and verify",
+          "zh-TW": "整理與核實"
         },
         "text": {
-          "en": "Link the evidence supporting your answer. Separate observations, hypotheses and unresolved questions.",
-          "zh-TW": "連結支持答案的證據，分開寫觀察、推測與尚未解決的問題。"
+          "en": "Map copies to their source family and record any correction.",
+          "zh-TW": "將轉載歸入來源脈絡，並記錄更正內容。"
+        }
+      },
+      {
+        "title": {
+          "en": "Analyse the evidence",
+          "zh-TW": "分析證據"
+        },
+        "text": {
+          "en": "Weigh independent corroboration against repetition of the same claim.",
+          "zh-TW": "衡量獨立佐證與重複同一說法之間的證據差別。"
+        }
+      },
+      {
+        "title": {
+          "en": "Present a bounded conclusion",
+          "zh-TW": "交付結論"
+        },
+        "text": {
+          "en": "State what the traced sources support and where the claim remains unresolved.",
+          "zh-TW": "說明來源追溯支持什麼，以及說法仍有待釐清之處。"
         }
       }
     ],
@@ -400,38 +480,58 @@
           "zh-TW": "限定問題"
         },
         "text": {
-          "en": "Write one checkable question and record the clues you already have.",
-          "zh-TW": "寫下一個可以核對的問題，記錄目前已有線索。"
+          "en": "Ask which claim changed and set the time window to examine.",
+          "zh-TW": "限定要查的說法，以及需要檢視的時間範圍。"
         }
       },
       {
         "title": {
-          "en": "Collect from a suitable source",
-          "zh-TW": "選擇來源並收集"
+          "en": "Identify the sources",
+          "zh-TW": "識別來源"
         },
         "text": {
-          "en": "Compare captured versions and note capture timestamps separately from event dates.",
-          "zh-TW": "比較保存版本，將保存時間與事件日期分開記錄。"
+          "en": "Identify the canonical URL and archive captures around that window.",
+          "zh-TW": "找出正式網址，以及時間範圍附近的存檔版本。"
         }
       },
       {
         "title": {
-          "en": "Compare and explain differences",
-          "zh-TW": "比較並解釋差異"
+          "en": "Collect material",
+          "zh-TW": "收集資料"
         },
         "text": {
-          "en": "Compare current content and independent records; snapshots do not establish ownership.",
-          "zh-TW": "比較目前內容與獨立記錄；保存頁面不能直接證明擁有者。"
+          "en": "Collect dated snapshots, current text and relevant original records.",
+          "zh-TW": "收集有日期的存檔、目前文字與相關原始記錄。"
         }
       },
       {
         "title": {
-          "en": "Write a bounded conclusion",
-          "zh-TW": "寫出有範圍的結論"
+          "en": "Organise and verify",
+          "zh-TW": "整理與核實"
         },
         "text": {
-          "en": "Link the evidence supporting your answer. Separate observations, hypotheses and unresolved questions.",
-          "zh-TW": "連結支持答案的證據，分開寫觀察、推測與尚未解決的問題。"
+          "en": "Align versions by content and capture time, and note archive gaps.",
+          "zh-TW": "依內容與保存時間排列版本，並記下存檔缺口。"
+        }
+      },
+      {
+        "title": {
+          "en": "Analyse the evidence",
+          "zh-TW": "分析證據"
+        },
+        "text": {
+          "en": "Weigh content changes and context while keeping capture time separate from event time.",
+          "zh-TW": "衡量內容變更與背景，將保存時間與事件時間分開。"
+        }
+      },
+      {
+        "title": {
+          "en": "Present a bounded conclusion",
+          "zh-TW": "交付結論"
+        },
+        "text": {
+          "en": "Conclude what changed between dated captures and identify gaps affecting the timing.",
+          "zh-TW": "說明各存檔版本之間可確認的變更，以及影響時間判斷的缺口。"
         }
       }
     ],
@@ -491,38 +591,58 @@
           "zh-TW": "限定問題"
         },
         "text": {
-          "en": "Write one checkable question and record the clues you already have.",
-          "zh-TW": "寫下一個可以核對的問題，記錄目前已有線索。"
+          "en": "Set the background question around legal operator, registration and the service claim.",
+          "zh-TW": "圍繞法律經營者、登記與服務說法，設定核實問題。"
         }
       },
       {
         "title": {
-          "en": "Collect from a suitable source",
-          "zh-TW": "選擇來源並收集"
+          "en": "Identify the sources",
+          "zh-TW": "識別來源"
         },
         "text": {
-          "en": "Identify the operator, then choose the appropriate official registry.",
-          "zh-TW": "先確認經營主體，再選擇適用的官方登記庫。"
+          "en": "Identify the brand, legal operator, official registry and independent reports.",
+          "zh-TW": "找出品牌、法律經營者、官方登記庫與獨立報導。"
         }
       },
       {
         "title": {
-          "en": "Compare and explain differences",
-          "zh-TW": "比較並解釋差異"
+          "en": "Collect material",
+          "zh-TW": "收集資料"
         },
         "text": {
-          "en": "Compare dated records and independent reports. One review or registration is not a reliability verdict.",
-          "zh-TW": "比較有日期的記錄與獨立報導；一則評論或登記不能判定可信度。"
+          "en": "Collect registration number, name, status, address and dated service reports.",
+          "zh-TW": "收集登記編號、名稱、狀態、地址與有日期的服務報導。"
         }
       },
       {
         "title": {
-          "en": "Write a bounded conclusion",
-          "zh-TW": "寫出有範圍的結論"
+          "en": "Organise and verify",
+          "zh-TW": "整理與核實"
         },
         "text": {
-          "en": "Link the evidence supporting your answer. Separate observations, hypotheses and unresolved questions.",
-          "zh-TW": "連結支持答案的證據，分開寫觀察、推測與尚未解決的問題。"
+          "en": "Match entity identifiers and explain differences between brand, operator and address.",
+          "zh-TW": "核對主體識別碼，並解釋品牌、經營者與地址的差異。"
+        }
+      },
+      {
+        "title": {
+          "en": "Analyse the evidence",
+          "zh-TW": "分析證據"
+        },
+        "text": {
+          "en": "Weigh registration and independent service evidence for the stated question.",
+          "zh-TW": "針對既定問題，衡量登記資料與獨立服務證據。"
+        }
+      },
+      {
+        "title": {
+          "en": "Present a bounded conclusion",
+          "zh-TW": "交付結論"
+        },
+        "text": {
+          "en": "State the confirmed operator links, service findings and remaining evidence gaps.",
+          "zh-TW": "說明已確認的經營者連結、服務發現與尚缺的證據。"
         }
       }
     ],
@@ -572,8 +692,8 @@
     ],
     "fallback": "google-scholar",
     "inputs": {
-      "en": "Title, issuing organisation, publication date and original file if available.",
-      "zh-TW": "標題、發布機構、日期，以及可取得的原始檔案。"
+      "en": "Title, publisher, publication date and a copy of the original document if available.",
+      "zh-TW": "標題、發布機構、發布日期，以及可取得的原始文件。"
     },
     "steps": [
       {
@@ -582,71 +702,64 @@
           "zh-TW": "限定問題"
         },
         "text": {
-          "en": "Write one checkable question and record the clues you already have.",
-          "zh-TW": "寫下一個可以核對的問題，記錄目前已有線索。"
+          "en": "Choose what you want to check and as of which date. Write a single claim you can test against the notices.",
+          "zh-TW": "先寫清楚要查哪件事、以哪一天為準，再寫下一句可以用公告核對的主張。"
         }
       },
       {
         "title": {
-          "en": "Collect from a suitable source",
-          "zh-TW": "選擇來源並收集"
+          "en": "Identify the sources",
+          "zh-TW": "識別來源"
         },
         "text": {
-          "en": "Find the issuer’s original publication or an applicable official repository.",
-          "zh-TW": "找發布機構的原始頁面或適用的官方資料庫。"
+          "en": "Find the publisher’s original notice and any official updates. Check which version each repost cites.",
+          "zh-TW": "找出發布機構的原公告與更新，留意各篇轉載引用的是哪一版。"
         }
       },
       {
         "title": {
-          "en": "Compare and explain differences",
-          "zh-TW": "比較並解釋差異"
+          "en": "Collect material",
+          "zh-TW": "收集資料"
         },
         "text": {
-          "en": "Compare revisions, issuing body and passages. Metadata alone cannot establish authenticity.",
-          "zh-TW": "比較修訂版本、發布機構及原文；中繼資料不能單獨證明真偽。"
+          "en": "Save the relevant passages. Record the publication and access dates separately from the date scheduled in each notice. Keep a log of useful searches and attempts with no results.",
+          "zh-TW": "保留相關原文，分開記下發布日、查閱日和公告中的預定日期。用查詢紀錄保留有用的搜尋和查無結果的嘗試。"
         }
       },
       {
         "title": {
-          "en": "Write a bounded conclusion",
-          "zh-TW": "寫出有範圍的結論"
+          "en": "Organise and verify",
+          "zh-TW": "整理與核實"
         },
         "text": {
-          "en": "Link the evidence supporting your answer. Separate observations, hypotheses and unresolved questions.",
-          "zh-TW": "連結支持答案的證據，分開寫觀察、推測與尚未解決的問題。"
+          "en": "Compare the notices in publication order. Check their wording and dates, and trace each repost to the notice it cites.",
+          "zh-TW": "按發布先後比對公告措辭和日期，並把每篇轉載追溯到它引用的版本。"
+        }
+      },
+      {
+        "title": {
+          "en": "Analyse the evidence",
+          "zh-TW": "分析證據"
+        },
+        "text": {
+          "en": "Mark whether each item supports the claim, conflicts with it or provides context. Write a reason and select the evidence you will cite.",
+          "zh-TW": "標記每份資料支持主張、與主張衝突或提供背景。寫下一句理由，再選取要引用的證據。"
+        }
+      },
+      {
+        "title": {
+          "en": "Present a bounded conclusion",
+          "zh-TW": "交付結論"
+        },
+        "text": {
+          "en": "State what was scheduled as of the date in your question. Cite the official versions that explain your answer and include searches that help someone check it.",
+          "zh-TW": "寫出題目指定日期當時的預定安排，引用能解釋判斷的官方版本，並選入有助複查的查詢紀錄。"
         }
       }
     ],
     "no_result": {
-      "en": "Try an exact title fragment, another language or filetype:pdf; check geographic coverage.",
-      "zh-TW": "嘗試標題片段、其他語言或 filetype:pdf，並注意地區範圍。"
-    },
-    "exercise": {
-      "title": {
-        "en": "Fictional: what can this evidence establish?",
-        "zh-TW": "虛構：這筆證據能支持什麼？"
-      },
-      "evidence": [
-        {
-          "en": "The issuer publishes version 2; a shared file is labelled version 1.",
-          "zh-TW": "發布機構提供第二版，流傳檔案標示第一版。"
-        }
-      ],
-      "choices": [
-        {
-          "en": "Version 2 is published by the issuer. Differences from the shared version 1 still need comparison.",
-          "zh-TW": "發布機構已提供第二版；它與流傳第一版的差異仍需比較。"
-        },
-        {
-          "en": "One matching result proves the entire claim.",
-          "zh-TW": "一筆匹配結果能證明整個說法。"
-        }
-      ],
-      "correct": 0,
-      "feedback": {
-        "en": "Read both versions and revision notes; an older version is not automatically fabricated.",
-        "zh-TW": "閱讀兩個版本與修訂說明；較舊版本不一定是偽造。"
-      }
+      "en": "Log the search, then try a phrase from the notice title or the publisher’s name. If you need the actual reopening date, look for a record of the reopening itself.",
+      "zh-TW": "先記下本次查詢，再用公告標題中的一段原文或發布機構名稱查找。若要核實實際重開日，改找記載開館當天情況的資料。"
     }
   },
   {
@@ -672,38 +785,58 @@
           "zh-TW": "限定問題"
         },
         "text": {
-          "en": "Write one checkable question and record the clues you already have.",
-          "zh-TW": "寫下一個可以核對的問題，記錄目前已有線索。"
+          "en": "Turn the statement into a research question with population, outcome and period.",
+          "zh-TW": "將說法改寫成包含研究對象、結果與期間的研究問題。"
         }
       },
       {
         "title": {
-          "en": "Collect from a suitable source",
-          "zh-TW": "選擇來源並收集"
+          "en": "Identify the sources",
+          "zh-TW": "識別來源"
         },
         "text": {
-          "en": "Find relevant publications; inspect the original abstract, methods and limitations.",
-          "zh-TW": "找相關出版文獻，閱讀原始摘要、方法與限制。"
+          "en": "Identify relevant studies, preprints and the works they cite.",
+          "zh-TW": "找出相關研究、預印本及其引用文獻。"
         }
       },
       {
         "title": {
-          "en": "Compare and explain differences",
-          "zh-TW": "比較並解釋差異"
+          "en": "Collect material",
+          "zh-TW": "收集資料"
         },
         "text": {
-          "en": "Compare independent studies and populations; citation counts are not proof of a claim.",
-          "zh-TW": "比較獨立研究及研究對象；引用數不能證明說法。"
+          "en": "Collect abstracts, methods, samples, results and stated limitations.",
+          "zh-TW": "收集摘要、方法、樣本、結果與明列的研究限制。"
         }
       },
       {
         "title": {
-          "en": "Write a bounded conclusion",
-          "zh-TW": "寫出有範圍的結論"
+          "en": "Organise and verify",
+          "zh-TW": "整理與核實"
         },
         "text": {
-          "en": "Link the evidence supporting your answer. Separate observations, hypotheses and unresolved questions.",
-          "zh-TW": "連結支持答案的證據，分開寫觀察、推測與尚未解決的問題。"
+          "en": "Match cited claims to results and note retractions or conflicting findings.",
+          "zh-TW": "將引用說法對回研究結果，並記錄撤稿或相反發現。"
+        }
+      },
+      {
+        "title": {
+          "en": "Analyse the evidence",
+          "zh-TW": "分析證據"
+        },
+        "text": {
+          "en": "Weigh study design, sample fit and independent replication.",
+          "zh-TW": "衡量研究設計、樣本適配性與獨立重複研究。"
+        }
+      },
+      {
+        "title": {
+          "en": "Present a bounded conclusion",
+          "zh-TW": "交付結論"
+        },
+        "text": {
+          "en": "State the scope supported by the research and the evidence still needed.",
+          "zh-TW": "說明研究可支持的範圍，以及仍需補足的證據。"
         }
       }
     ],
@@ -762,38 +895,58 @@
           "zh-TW": "限定問題"
         },
         "text": {
-          "en": "Write one checkable question and record the clues you already have.",
-          "zh-TW": "寫下一個可以核對的問題，記錄目前已有線索。"
+          "en": "Ask whether the video shows the claimed place and event at the stated time.",
+          "zh-TW": "查明影片是否呈現聲稱時間、地點與事件。"
         }
       },
       {
         "title": {
-          "en": "Collect from a suitable source",
-          "zh-TW": "選擇來源並收集"
+          "en": "Identify the sources",
+          "zh-TW": "識別來源"
         },
         "text": {
-          "en": "Extract useful frames using supported features and inspect the original upload context.",
-          "zh-TW": "按工具支援功能擷取關鍵畫面，閱讀原始上傳背景。"
+          "en": "Identify the original upload, earlier copies and relevant map or event records.",
+          "zh-TW": "找出原始上傳、較早副本與相關地圖或事件記錄。"
         }
       },
       {
         "title": {
-          "en": "Compare and explain differences",
-          "zh-TW": "比較並解釋差異"
+          "en": "Collect material",
+          "zh-TW": "收集資料"
         },
         "text": {
-          "en": "Compare earlier uploads, visible landmarks and independent event records.",
-          "zh-TW": "比較較早上傳、可見地標與獨立事件記錄。"
+          "en": "Collect upload metadata, key frames and visible location clues.",
+          "zh-TW": "收集上傳中繼資料、關鍵畫面與可見地點線索。"
         }
       },
       {
         "title": {
-          "en": "Write a bounded conclusion",
-          "zh-TW": "寫出有範圍的結論"
+          "en": "Organise and verify",
+          "zh-TW": "整理與核實"
         },
         "text": {
-          "en": "Link the evidence supporting your answer. Separate observations, hypotheses and unresolved questions.",
-          "zh-TW": "連結支持答案的證據，分開寫觀察、推測與尚未解決的問題。"
+          "en": "Match frames, landmarks, timestamps and captions across versions.",
+          "zh-TW": "比對各版本的畫面、地標、時間標記與說明文字。"
+        }
+      },
+      {
+        "title": {
+          "en": "Analyse the evidence",
+          "zh-TW": "分析證據"
+        },
+        "text": {
+          "en": "Weigh the earliest upload, spatial consistency and independent event records.",
+          "zh-TW": "衡量最早上傳、空間一致性與獨立事件記錄。"
+        }
+      },
+      {
+        "title": {
+          "en": "Present a bounded conclusion",
+          "zh-TW": "交付結論"
+        },
+        "text": {
+          "en": "State what the footage supports about place and time, with unresolved details listed.",
+          "zh-TW": "說明影片對地點與時間可支持的內容，並列出未解細節。"
         }
       }
     ],
@@ -853,38 +1006,58 @@
           "zh-TW": "限定問題"
         },
         "text": {
-          "en": "Write one checkable question and record the clues you already have.",
-          "zh-TW": "寫下一個可以核對的問題，記錄目前已有線索。"
+          "en": "Ask whether the photo can be placed in the claimed area and with what precision.",
+          "zh-TW": "查明照片能否定位到聲稱區域，以及可達到的精度。"
         }
       },
       {
         "title": {
-          "en": "Collect from a suitable source",
-          "zh-TW": "選擇來源並收集"
+          "en": "Identify the sources",
+          "zh-TW": "識別來源"
         },
         "text": {
-          "en": "Compare several visible features with map or street-level imagery.",
-          "zh-TW": "將多個可見特徵與地圖或街景影像比較。"
+          "en": "Identify distinctive buildings, roads, terrain and dated street-level coverage.",
+          "zh-TW": "找出特殊建築、道路、地形與有日期的街景資料。"
         }
       },
       {
         "title": {
-          "en": "Compare and explain differences",
-          "zh-TW": "比較並解釋差異"
+          "en": "Collect material",
+          "zh-TW": "收集資料"
         },
         "text": {
-          "en": "Check spatial relationships and imagery dates, not just one similar building.",
-          "zh-TW": "核對空間關係與影像日期，不只看一棟相似建築。"
+          "en": "Collect map views, street-level images and comparable photos.",
+          "zh-TW": "收集地圖視圖、街景影像與可供比對的照片。"
         }
       },
       {
         "title": {
-          "en": "Write a bounded conclusion",
-          "zh-TW": "寫出有範圍的結論"
+          "en": "Organise and verify",
+          "zh-TW": "整理與核實"
         },
         "text": {
-          "en": "Link the evidence supporting your answer. Separate observations, hypotheses and unresolved questions.",
-          "zh-TW": "連結支持答案的證據，分開寫觀察、推測與尚未解決的問題。"
+          "en": "Match several spatial relationships and record imagery dates.",
+          "zh-TW": "核對多組空間關係，並記錄影像日期。"
+        }
+      },
+      {
+        "title": {
+          "en": "Analyse the evidence",
+          "zh-TW": "分析證據"
+        },
+        "text": {
+          "en": "Weigh agreement across features and explain conflicting road or building details.",
+          "zh-TW": "衡量各特徵的一致程度，並解釋道路或建築的衝突。"
+        }
+      },
+      {
+        "title": {
+          "en": "Present a bounded conclusion",
+          "zh-TW": "交付結論"
+        },
+        "text": {
+          "en": "State the supported location and precision, plus the checks still open.",
+          "zh-TW": "說明可支持的地點與精度，並列出仍待完成的核對。"
         }
       }
     ],

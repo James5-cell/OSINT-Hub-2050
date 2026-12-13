@@ -5,6 +5,14 @@ const targetTypes = new Set([
 ]);
 const kinds = new Set(["search", "database", "platform", "software", "directory", "method"]);
 const stages = new Set(["discover", "collect", "verify", "analyze", "prepare"]);
+const taskStages = [
+  { en: "Define the question", "zh-TW": "限定問題" },
+  { en: "Identify the sources", "zh-TW": "識別來源" },
+  { en: "Collect material", "zh-TW": "收集資料" },
+  { en: "Organise and verify", "zh-TW": "整理與核實" },
+  { en: "Analyse the evidence", "zh-TW": "分析證據" },
+  { en: "Present a bounded conclusion", "zh-TW": "交付結論" },
+];
 const present = value => typeof value === "string" && value.trim().length > 0;
 
 function requireText(value, field) {
@@ -121,10 +129,17 @@ export function validateLocalData({ tools, intents, goals, guides, capabilities,
       if (!guideMap.has(id)) throw new Error(`Missing usage guide for task source: ${task.id}/${id}`);
     }
     for (const field of ["title", "inputs", "no_result"]) bilingual(task[field], `${task.id}/${field}`);
-    if (!Array.isArray(task.steps) || task.steps.length !== 4) throw new Error(`Invalid steps: ${task.id}`);
-    for (const step of task.steps) {
+    if (!Array.isArray(task.steps) || task.steps.length !== taskStages.length) {
+      throw new Error(`Invalid steps: ${task.id}`);
+    }
+    for (const [index, step] of task.steps.entries()) {
       bilingual(step.title, `${task.id}/step title`);
       bilingual(step.text, `${task.id}/step text`);
+      for (const locale of ["en", "zh-TW"]) {
+        if (step.title[locale] !== taskStages[index][locale]) {
+          throw new Error(`Invalid step title/order: ${task.id}/${index + 1}/${locale}`);
+        }
+      }
     }
     const exercise = task.exercise;
     if (!exercise) continue;

@@ -8,9 +8,11 @@ import { setSearchQuery } from "@/lib/search-query";
 
 export default function ResourceSearchBox({
   query = "",
+  placeholder,
   onSearch,
 }: {
   query?: string;
+  placeholder?: string;
   onSearch?: (query: string) => void;
 }) {
   const { locale } = useLocale();
@@ -35,23 +37,20 @@ export default function ResourceSearchBox({
       }}
     >
       <label htmlFor="resource-query" className="sr-only">
-        {zh ? "輸入關鍵詞或工具名稱" : "Enter a keyword or resource name"}
+        {placeholder ?? (zh ? "輸入關鍵詞或工具名稱" : "Enter a keyword or resource name")}
       </label>
       <Search size={22} aria-hidden="true" />
       <input
         id="resource-query"
+        name="query"
         type="search"
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
-        placeholder={
-          zh
-            ? "試試：公司、人名、網址、圖片"
-            : "Try company, person, website or image"
-        }
+        placeholder={placeholder ?? (zh ? "姓名、公司名或網址" : "Name, company or website")}
         autoComplete="off"
       />
       <button className="resource-primary" type="submit">
-        <span>{zh ? "找資源" : "Find resources"}</span>
+        <span>{zh ? "搜尋" : "Search"}</span>
         <ArrowRight size={18} aria-hidden="true" />
       </button>
     </form>

@@ -8,8 +8,8 @@ export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
 
 const pageCopy: Record<StaticPath, Record<Locale, readonly [string, string]>> = {
   "/": {
-    en: ["OSINT Hub — Public Information Resource Navigator", "Find public-source research resources with everyday keywords. Learn how to choose sources and verify what you find."],
-    "zh-TW": ["OSINT Hub — 公開資訊查證與資源導航", "用日常關鍵詞找到合適的公開來源，學習如何查證並判讀資料。"],
+    en: ["OSINT Hub — Find Public Information", "Find public sources for a person, company or website and learn what to search and how to read the results."],
+    "zh-TW": ["OSINT Hub — 找公開資料", "依姓名、公司名稱或網址找公開來源，了解怎麼搜尋和閱讀結果。"],
   },
   "/search": {
     en: ["Find resources", "Find public-source research resources using everyday keywords, with practical first steps and coverage notes."],
@@ -20,12 +20,12 @@ const pageCopy: Record<StaticPath, Record<Locale, readonly [string, string]>> = 
     "zh-TW": ["工具目錄", "瀏覽公開資訊查證工具和網站，依存取條件、使用難度和涵蓋範圍選擇。"],
   },
   "/learn": {
-    en: ["Learn OSINT", "Learn to find and verify public information with interactive examples, query templates and a research note."],
-    "zh-TW": ["認識 OSINT", "用短課、判讀練習、查詢範本和查證筆記，學習如何找資料與核對來源。"],
+    en: ["OSINT basics", "Understand digital footprints, choose search terms, find official sources and check what the original record says."],
+    "zh-TW": ["OSINT 入門", "認識數位足跡、搜尋詞和官方資料庫，了解怎麼找資料與核對原始來源。"],
   },
   "/tasks": {
-    en: ["Practical research tasks", "Work through everyday questions with starting sources, evidence exercises and a locally saved research note."],
-    "zh-TW": ["查證實作", "從日常問題出發，按步驟選來源、練習判讀證據，再留下查證記錄。"],
+    en: ["Practical research tasks", "Investigate photos, public notices and more. Collect evidence, cite the entries that support your conclusion and export a Markdown report."],
+    "zh-TW": ["查證實作", "練習查證照片、公開公告與其他資料。逐條收集和引用證據，匯出可複查的 Markdown 報告。"],
   },
   "/workflows": {
     en: ["Research workflows", "Browse step-by-step guides for planning public-source research, selecting sources and reviewing evidence."],
